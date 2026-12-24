@@ -1,0 +1,42 @@
+{%- doc -%}
+  What is in the bag. Used by the drawer and by the bag page.
+  @param {object} cart - The bag
+  @param {string} [id] - An id for the heading
+  @param {boolean} [page] - True on the bag page, which has its own heading
+{%- enddoc -%}
+{%- assign goal = settings.free_delivery | times: 100 -%}
+{%- assign left = goal | minus: cart.total_price -%}
+<div class="bag-top">
+  {%- unless page -%}<h2 id="{{ id }}">{{ 'cart.title' | t }}</h2><button class="shut" type="button" data-close>{% render 'icon', name: 'close' %}<span class="sr">{{ 'general.close' | t }}</span></button>{%- endunless -%}
+</div>
+{%- if cart.item_count == 0 -%}
+  <div class="bag-none"><p>{{ 'cart.empty' | t }}</p><a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.empty_link' | t }}</a></div>
+{%- else -%}
+  <p class="bag-free{% if left <= 0 %} done{% endif %}" style="--p: {{ cart.total_price | times: 100 | divided_by: goal | at_most: 100 }}%"><span>{%- if left > 0 -%}{%- assign more = left | money -%}{{ 'cart.to_free_html' | t: amount: more }}{%- else -%}{{ 'cart.free' | t }}{%- endif -%}</span></p>
+  <form action="{{ routes.cart_url }}" method="post" class="bag-form">
+    <ul class="lines">
+      {%- for item in cart.items -%}
+        <li class="line" data-line="{{ item.key }}">
+          <a href="{{ item.url }}" tabindex="-1" aria-hidden="true">{{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', widths: '240', sizes: '96px', alt: '' }}</a>
+          <div>
+            <p class="line-name"><a href="{{ item.url }}">{{ item.product.title }}</a></p>
+            {%- unless item.product.has_only_default_variant -%}<p class="line-look">{{ item.variant.title }}</p>{%- endunless -%}
+            <div class="qty">
+              <button type="button" data-qty="{{ item.quantity | minus: 1 }}">{% render 'icon', name: 'minus' %}<span class="sr">{{ 'cart.less' | t: item: item.product.title }}</span></button>
+              <label class="sr" for="q-{% if page %}p{% endif %}{{ item.id }}">{{ 'cart.quantity' | t }}</label>
+              <input id="q-{% if page %}p{% endif %}{{ item.id }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric">
+              <button type="button" data-qty="{{ item.quantity | plus: 1 }}">{% render 'icon', name: 'plus' %}<span class="sr">{{ 'cart.more' | t: item: item.product.title }}</span></button>
+            </div>
+          </div>
+          <p class="line-sum">{{ item.final_line_price | money }}<button type="button" data-qty="0">{{ 'cart.remove' | t }}<span class="sr"> {{ item.product.title }}</span></button></p>
+        </li>
+      {%- endfor -%}
+    </ul>
+    <div class="bag-end">
+      <p class="bag-sum"><span>{{ 'cart.subtotal' | t }}</span><b>{{ cart.total_price | money }}</b></p>
+      <p class="bag-vat">{{ 'cart.vat' | t }}</p>
+      <button class="btn wide" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
+    </div>
+  </form>
+{%- endif -%}
+<p class="bag-oops" role="alert" data-bag-error></p>

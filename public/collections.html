@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-tint="all">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Every shelf | Mossop & Vane</title>
+    <meta name="theme-color" content="#f7c232">
+    <meta property="og:title" content="Every shelf">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="/img/room-day-1600.webp">
+    <link rel="icon" href="/theme/icon.svg" type="image/svg+xml">
+    <link rel="preload" href="/theme/darker-grotesque.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="/theme/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <style>
+      @font-face { font-family: Darker; src: url(/theme/darker-grotesque.woff2) format('woff2'); font-weight: 300 900; font-display: swap; }
+      @font-face { font-family: Hanken; src: url(/theme/hanken-grotesk.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+      :root { --cobalt: #1c3ccf; --tomato: #e23a22; --butter: #f7c232; --chalk: #f0ece2; --ink: #151a3c; }
+    </style>
+    <link rel="stylesheet" href="/theme/theme.css">
+    <script>try{const t=localStorage.getItem('tint');if(t)document.documentElement.dataset.tint=t}catch(e){}</script>
+    <script src="/theme/theme.js" defer></script>
+    <link rel="stylesheet" href="/demo/demo.css"><script src="/demo/demo.js" type="module"></script>
+  </head>
+  <body class="on-list-collections"><p class="demo-bar"><span>Demonstration project by Northstar Data Analytics. A made-up shop, so nothing can be bought.</span><span><a href="/case-study/">Read the case study</a><a href="/move/">See the move</a></span></p>
+    <a class="skip" href="#content">Skip to content</a>
+    <div id="shopify-section-note" class="shopify-section shopify-section-group-header-group">
+  <p class="note"><a href="/pages/delivery">Free UK delivery on orders of £75 or more</a></p>
+</div><div id="shopify-section-header" class="shopify-section shopify-section-group-header-group"><header class="head" data-head>
+  <button class="head-menu" type="button" data-open="menu" aria-expanded="false" aria-controls="menu">
+<svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h18M3 16h18"/></svg>
+<span class="sr">Menu</span></button>
+  <nav class="head-nav" aria-label="Menu"><a href="/collections/lighting">Lighting</a><a href="/collections/tableware">Tableware</a><a href="/collections/kitchen">Kitchen</a><a href="/collections/furniture">Furniture</a><a href="/collections/soft-furnishings">Soft furnishings</a><a href="/collections/home-accessories">Accessories</a></nav>
+  <a class="mark" href="/">Mossop<b>&amp;</b>Vane</a>
+  <div class="head-tools">
+<div class="tints" role="group" aria-label="See the shop in">
+  <span class="tints-label" aria-hidden="true">See the shop in</span>
+  <button type="button" data-tint-to="all" aria-pressed="true" title="Every colour"><i class="every"></i><span class="sr">Show every product in its first colour</span></button><button type="button" data-tint-to="cobalt" aria-pressed="false" title="Cobalt"><i style="--c: var(--cobalt)"></i><span class="sr">Show the shop in Cobalt</span></button><button type="button" data-tint-to="tomato" aria-pressed="false" title="Tomato"><i style="--c: var(--tomato)"></i><span class="sr">Show the shop in Tomato</span></button><button type="button" data-tint-to="butter" aria-pressed="false" title="Butter"><i style="--c: var(--butter)"></i><span class="sr">Show the shop in Butter</span></button><button type="button" data-tint-to="chalk" aria-pressed="false" title="Chalk"><i style="--c: var(--chalk)"></i><span class="sr">Show the shop in Chalk</span></button></div>
+    <button type="button" data-open="search" aria-expanded="false" aria-controls="search">
+<svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+<span class="sr">Search</span></button>
+    <a class="bag" href="/cart" data-open="bag">
+<svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 8.5h15l-1 12h-13z"/><path d="M8.5 11V7a3.5 3.5 0 0 1 7 0v4"/></svg>
+<span class="sr">Open your bag</span><b data-bag-count hidden>0</b></a>
+  </div>
+</header>
+<dialog class="menu" id="menu" aria-label="Menu">
+  <button class="shut" type="button" data-close>
+<svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+<span class="sr">Close</span></button>
+  <nav><a href="/collections/lighting">Lighting</a><a href="/collections/tableware">Tableware</a><a href="/collections/kitchen">Kitchen</a><a href="/collections/furniture">Furniture</a><a href="/collections/soft-furnishings">Soft furnishings</a><a href="/collections/home-accessories">Accessories</a><a class="small" href="/search">Search</a>
+  </nav>
+<div class="tints" role="group" aria-label="See the shop in">
+  <span class="tints-label" aria-hidden="true">See the shop in</span>
+  <button type="button" data-tint-to="all" aria-pressed="true" title="Every colour"><i class="every"></i><span class="sr">Show every product in its first colour</span></button><button type="button" data-tint-to="cobalt" aria-pressed="false" title="Cobalt"><i style="--c: var(--cobalt)"></i><span class="sr">Show the shop in Cobalt</span></button><button type="button" data-tint-to="tomato" aria-pressed="false" title="Tomato"><i style="--c: var(--tomato)"></i><span class="sr">Show the shop in Tomato</span></button><button type="button" data-tint-to="butter" aria-pressed="false" title="Butter"><i style="--c: var(--butter)"></i><span class="sr">Show the shop in Butter</span></button><button type="button" data-tint-to="chalk" aria-pressed="false" title="Chalk"><i style="--c: var(--chalk)"></i><span class="sr">Show the shop in Chalk</span></button></div>
+</dialog>
+<dialog class="find" id="search" aria-label="Search">
+  <form action="/search" role="search">
+    <label class="sr" for="find-q">What are you looking for?</label>
+    <input id="find-q" type="search" name="q" placeholder="What are you looking for?" autocomplete="off" data-suggest="/search/suggest">
+    <input type="hidden" name="type" value="product">
+    <button type="submit">
+<svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+<span class="sr">Search</span></button>
+  </form>
+  <button class="shut" type="button" data-close>
+<svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+<span class="sr">Close</span></button>
+  <div class="find-out" data-suggest-out aria-live="polite">
+    <p class="find-try"><span>Try</span><a href="/search?type=product&q=lamp">lamp</a><a href="/search?type=product&q=stoneware">stoneware</a><a href="/search?type=product&q=oak">oak</a><a href="/search?type=product&q=wool">wool</a></p>
+  </div>
+</dialog>
+</div>
+    <main id="content" tabindex="-1"><div id="shopify-section-main" class="shopify-section "><header class="band" style="--bg: var(--pink)"><h1>Every shelf</h1><nav aria-label="Every shelf"><a href="/collections/lighting">Lighting <small>4</small></a><a href="/collections/tableware">Tableware <small>5</small></a><a href="/collections/kitchen">Kitchen <small>4</small></a><a href="/collections/furniture">Furniture <small>2</small></a><a href="/collections/soft-furnishings">Soft furnishings <small>3</small></a><a href="/collections/home-accessories">Accessories <small>5</small></a></nav></header>
+</div>
+<div id="shopify-section-shelves" class="shopify-section "><section class="shelves" aria-label="Shop by room">
+  <h2 class="sr">Shop by room</h2><a class="shelf tall" href="/collections/lighting" style="--bg: var(--cobalt)" data-ink="light" ><img src="/img/halden-table-lamp-butter-1000.webp" srcset="/img/halden-table-lamp-butter-480.webp 480w, /img/halden-table-lamp-butter-640.webp 640w, /img/halden-table-lamp-butter-1000.webp 1000w" width="1000" height="1250" alt="" loading="lazy" sizes="(min-width: 800px) 40vw, 100vw"><span class="shelf-name">Lighting</span><span class="shelf-count">4 products</span>
+      </a><a class="shelf small" href="/collections/tableware" style="--bg: var(--butter)" data-ink="dark" ><img src="/img/ripple-vase-cobalt-1000.webp" srcset="/img/ripple-vase-cobalt-480.webp 480w, /img/ripple-vase-cobalt-640.webp 640w, /img/ripple-vase-cobalt-1000.webp 1000w" width="1000" height="1250" alt="" loading="lazy" sizes="(min-width: 800px) 40vw, 100vw"><span class="shelf-name">Tableware</span><span class="shelf-count">5 products</span>
+      </a><a class="shelf small" href="/collections/kitchen" style="--bg: var(--sky)" data-ink="light" ><img src="/img/whistle-kettle-butter-1000.webp" srcset="/img/whistle-kettle-butter-480.webp 480w, /img/whistle-kettle-butter-640.webp 640w, /img/whistle-kettle-butter-1000.webp 1000w" width="1000" height="1250" alt="" loading="lazy" sizes="(min-width: 800px) 40vw, 100vw"><span class="shelf-name">Kitchen</span><span class="shelf-count">4 products</span>
+      </a><a class="shelf wide" href="/collections/furniture" style="--bg: var(--sky)" data-ink="dark" ><img src="/img/stack-side-table-tomato-1000.webp" srcset="/img/stack-side-table-tomato-480.webp 480w, /img/stack-side-table-tomato-640.webp 640w, /img/stack-side-table-tomato-1000.webp 1000w" width="1000" height="1250" alt="" loading="lazy" sizes="(min-width: 800px) 40vw, 100vw"><span class="shelf-name">Furniture</span><span class="shelf-count">2 products</span>
+      </a><a class="shelf small" href="/collections/soft-furnishings" style="--bg: var(--cobalt)" data-ink="light" ><img src="/img/fringed-throw-butter-1000.webp" srcset="/img/fringed-throw-butter-480.webp 480w, /img/fringed-throw-butter-640.webp 640w, /img/fringed-throw-butter-1000.webp 1000w" width="1000" height="1250" alt="" loading="lazy" sizes="(min-width: 800px) 40vw, 100vw"><span class="shelf-name">Soft furnishings</span><span class="shelf-count">3 products</span>
+      </a><a class="shelf small" href="/collections/home-accessories" style="--bg: var(--butter)" data-ink="dark" ><img src="/img/bobble-candlesticks-tomato-1000.webp" srcset="/img/bobble-candlesticks-tomato-480.webp 480w, /img/bobble-candlesticks-tomato-640.webp 640w, /img/bobble-candlesticks-tomato-1000.webp 1000w" width="1000" height="1250" alt="" loading="lazy" sizes="(min-width: 800px) 40vw, 100vw"><span class="shelf-name">Accessories</span><span class="shelf-count">5 products</span>
+      </a></section>
+</div></main>
+    <div id="shopify-section-footer" class="shopify-section shopify-section-group-footer-group"><footer class="foot">
+  <div class="foot-top">
+    <div class="foot-visit"><h2>Come and see it</h2><p>4 Tanner Row, Ashcombe<br/>Tuesday to Saturday, 10am to 5pm</p></div>
+    <nav aria-label="Help"><a href="/pages/delivery">Delivery</a><a href="/pages/returns">Returns</a><a href="/pages/contact">Contact</a><a href="/pages/about">About us</a><a href="/blogs/journal">Journal</a></nav>
+    <p class="foot-ask"><a href="mailto:hello@mossopandvane.example">hello@mossopandvane.example</a><br><a href="tel:01632960177">01632 960177</a></p>
+  </div>
+  <p class="foot-mark" aria-hidden="true"><span>Mossop</span><b>&amp;</b><span>Vane</span></p>
+</footer>
+</div>
+    <div id="shopify-section-cart-drawer" class="shopify-section "><dialog class="drawer" id="bag" aria-labelledby="bag-title" data-section="cart-drawer">
+  <div class="drawer-in" data-bag><div class="bag-top"><h2 id="bag-title">Your bag</h2><button class="shut" type="button" data-close>
+<svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+<span class="sr">Close</span></button></div><div class="bag-none"><p>Your bag is empty.</p><a class="btn" href="/collections/all">Look around the shop</a></div><p class="bag-oops" role="alert" data-bag-error></p>
+</div>
+</dialog>
+</div>
+  </body>
+</html>

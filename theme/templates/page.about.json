@@ -1,0 +1,92 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "colour": "butter",
+        "image": "shopify://shop_images/room-day.jpg",
+        "wide": true
+      }
+    },
+    "shelves": {
+      "type": "shelves",
+      "blocks": {
+        "a": {
+          "type": "shelf",
+          "settings": {
+            "collection": "lighting",
+            "image": "shopify://shop_images/halden-table-lamp-butter.jpg",
+            "shape": "tall",
+            "colour": "cobalt",
+            "ink": "light"
+          }
+        },
+        "b": {
+          "type": "shelf",
+          "settings": {
+            "collection": "tableware",
+            "image": "shopify://shop_images/ripple-vase-cobalt.jpg",
+            "shape": "small",
+            "colour": "butter",
+            "ink": "dark"
+          }
+        },
+        "c": {
+          "type": "shelf",
+          "settings": {
+            "collection": "kitchen",
+            "image": "shopify://shop_images/whistle-kettle-butter.jpg",
+            "shape": "small",
+            "colour": "sky",
+            "ink": "light"
+          }
+        },
+        "d": {
+          "type": "shelf",
+          "settings": {
+            "collection": "furniture",
+            "image": "shopify://shop_images/stack-side-table-tomato.jpg",
+            "shape": "wide",
+            "colour": "sky",
+            "ink": "dark"
+          }
+        },
+        "e": {
+          "type": "shelf",
+          "settings": {
+            "collection": "soft-furnishings",
+            "image": "shopify://shop_images/fringed-throw-butter.jpg",
+            "shape": "small",
+            "colour": "cobalt",
+            "ink": "light"
+          }
+        },
+        "f": {
+          "type": "shelf",
+          "settings": {
+            "collection": "home-accessories",
+            "image": "shopify://shop_images/bobble-candlesticks-tomato.jpg",
+            "shape": "small",
+            "colour": "butter",
+            "ink": "dark"
+          }
+        }
+      },
+      "block_order": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ],
+      "settings": {
+        "title": "Shop by room"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "shelves"
+  ]
+}

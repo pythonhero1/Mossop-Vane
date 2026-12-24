@@ -1,0 +1,16 @@
+{%- comment -%} Pick a colour, and see everything the shop makes in it. The choice stays on for the rest of the visit. {%- endcomment -%}
+<section class="hue" data-hue aria-labelledby="hue-{{ section.id }}">
+  <div class="hue-head">
+    <h2 id="hue-{{ section.id }}">{{ section.settings.title }}</h2>
+    <div class="hue-tabs" role="group" aria-label="{{ 'tint.label' | t }}">
+      {%- for block in section.blocks -%}<button type="button" data-tint-to="{{ block.settings.colour | handleize }}" aria-pressed="false" style="--c: var(--{{ block.settings.colour | handleize }})" {{ block.shopify_attributes }}>{{ block.settings.colour }}</button>{%- endfor -%}
+    </div>
+  </div>
+  <div class="rail" tabindex="0" role="region" aria-label="{{ section.settings.title | escape }}">
+    {%- for product in section.settings.collection.products -%}{%- if product.options_by_name['Colour'] -%}{% render 'card', product: product, sizes: '(min-width: 700px) 320px, 62vw' %}{%- endif -%}{%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "One colour", "settings": [ { "type": "text", "id": "title", "label": "Heading", "default": "Pick a colour" }, { "type": "collection", "id": "collection", "label": "Products" } ],
+  "blocks": [ { "type": "colour", "name": "Colour", "settings": [ { "type": "text", "id": "colour", "label": "Colour", "info": "Must match a value of the Colour option" } ] } ], "presets": [ { "name": "One colour" } ] }
+{% endschema %}

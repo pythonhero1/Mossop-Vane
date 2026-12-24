@@ -1,0 +1,16 @@
+<section class="shelves" aria-label="{{ section.settings.title | escape }}">
+  <h2 class="sr">{{ section.settings.title }}</h2>
+  {%- for block in section.blocks -%}
+    {%- assign shelf = block.settings.collection -%}
+    {%- if shelf -%}
+      <a class="shelf {{ block.settings.shape }}" href="{{ shelf.url }}" style="--bg: var(--{{ block.settings.colour }})" data-ink="{{ block.settings.ink }}" {{ block.shopify_attributes }}>
+        {%- if block.settings.image -%}{{ block.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '480,640,1000', sizes: '(min-width: 800px) 40vw, 100vw', alt: '' }}{%- endif -%}
+        <span class="shelf-name">{{ shelf.title }}</span><span class="shelf-count">{{ 'collection.count' | t: count: shelf.all_products_count }}</span>
+      </a>
+    {%- endif -%}
+  {%- endfor -%}
+</section>
+{% schema %}
+{ "name": "Shelves", "settings": [ { "type": "text", "id": "title", "label": "Heading for screen readers", "default": "Shop by room" } ],
+  "blocks": [ { "type": "shelf", "name": "Collection", "settings": [ { "type": "collection", "id": "collection", "label": "Collection" }, { "type": "image_picker", "id": "image", "label": "Picture" }, { "type": "select", "id": "shape", "label": "Shape", "options": [ { "value": "tall", "label": "Tall" }, { "value": "wide", "label": "Wide" }, { "value": "small", "label": "Small" } ], "default": "small" }, { "type": "select", "id": "colour", "label": "Colour behind", "options": [ { "value": "cobalt", "label": "Cobalt" }, { "value": "tomato", "label": "Tomato" }, { "value": "butter", "label": "Butter" }, { "value": "pink", "label": "Pink" }, { "value": "sky", "label": "Sky" } ], "default": "butter" }, { "type": "select", "id": "ink", "label": "Text", "options": [ { "value": "dark", "label": "Dark" }, { "value": "light", "label": "Light" } ], "default": "dark" } ] } ], "presets": [ { "name": "Shelves" } ] }
+{% endschema %}

@@ -1,0 +1,11 @@
+<section class="posts-page"><header class="band" style="--bg: var(--sky)"><h1>{{ blog.title }}</h1></header>
+  {%- paginate blog.articles by 12 -%}<ol class="posts">
+    {%- for article in blog.articles -%}
+      {%- assign at = forloop.index0 | modulo: section.blocks.size -%}{%- assign picture = section.blocks[at].settings -%}
+      <li><a href="{{ article.url }}"><span class="post-pic" style="--bg: var(--{{ picture.colour | default: 'butter' }})">{%- assign image = article.image | default: picture.image -%}{%- if image -%}{{ image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '480,640,1000', sizes: '(min-width: 800px) 50vw, 100vw', alt: '' }}{%- endif -%}</span><span class="post-words"><time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%-d %B %Y' }}</time><h2>{{ article.title }}</h2><span class="post-more">{{ article.content | strip_html | truncatewords: 26 }}</span></span></a></li>
+    {%- endfor -%}
+  </ol>{%- if paginate.pages > 1 -%}{{ paginate | default_pagination }}{%- endif -%}{%- endpaginate -%}
+</section>
+{% schema %}
+{ "name": "Blog", "settings": [], "blocks": [ { "type": "picture", "name": "Spare picture", "settings": [ { "type": "paragraph", "content": "Used in turn for posts that have no picture of their own." }, { "type": "image_picker", "id": "image", "label": "Picture" }, { "type": "select", "id": "colour", "label": "Colour", "options": [ { "value": "cobalt", "label": "Cobalt" }, { "value": "tomato", "label": "Tomato" }, { "value": "butter", "label": "Butter" }, { "value": "pink", "label": "Pink" }, { "value": "sky", "label": "Sky" } ], "default": "sky" } ] } ] }
+{% endschema %}

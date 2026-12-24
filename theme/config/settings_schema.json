@@ -1,0 +1,8 @@
+[
+  { "name": "theme_info", "theme_name": "Mossop", "theme_version": "1.0.0", "theme_author": "Northstar Data Analytics", "theme_documentation_url": "https://northstar-data-analytics.pages.dev/", "theme_support_url": "https://northstar-data-analytics.pages.dev/" },
+  { "name": "Colours", "settings": [
+    { "type": "header", "content": "The shop’s colours" }, { "type": "paragraph", "content": "Each name must match a value of the Colour option, so the whole shop can be seen in one colour." },
+    { "type": "color", "id": "cobalt", "label": "Cobalt", "default": "#1c3ccf" }, { "type": "color", "id": "tomato", "label": "Tomato", "default": "#e23a22" }, { "type": "color", "id": "butter", "label": "Butter", "default": "#f7c232" }, { "type": "color", "id": "chalk", "label": "Chalk", "default": "#f0ece2" }, { "type": "color", "id": "ink", "label": "Text", "default": "#151a3c" } ] },
+  { "name": "Bag", "settings": [ { "type": "number", "id": "free_delivery", "label": "Free delivery from (£)", "default": 75 } ] },
+  { "name": "Social picture", "settings": [ { "type": "image_picker", "id": "share_image", "label": "Picture shown when a page is shared" } ] }
+]

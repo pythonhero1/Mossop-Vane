@@ -1,0 +1,14 @@
+<div data-results>
+  <header class="shelf-head"><h1>{%- if search.performed -%}{%- if search.results_count > 0 -%}{{ 'search.results' | t: count: search.results_count, terms: search.terms }}{%- else -%}{{ 'search.none' | t: terms: search.terms }}{%- endif -%}{%- else -%}{{ 'search.title' | t }}{%- endif -%}</h1></header>
+  <form class="search-again" action="{{ routes.search_url }}" role="search"><label class="sr" for="q">{{ 'search.placeholder' | t }}</label><input id="q" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}"><input type="hidden" name="type" value="product"><button class="btn" type="submit">{{ 'search.submit' | t }}</button></form>
+  {%- if search.performed and search.results_count > 0 -%}
+    {%- paginate search.results by 24 -%}
+    {% render 'filters', results: search, sort: search.sort_by, default_sort: search.default_sort_by, options: search.sort_options %}
+    <div class="grid wide">{%- for product in search.results -%}{% render 'card', product: product %}{%- endfor -%}</div>
+    {%- if paginate.pages > 1 -%}{{ paginate | default_pagination }}{%- endif -%}
+    {%- endpaginate -%}
+  {%- endif -%}
+</div>
+{% schema %}
+{ "name": "Search", "settings": [] }
+{% endschema %}

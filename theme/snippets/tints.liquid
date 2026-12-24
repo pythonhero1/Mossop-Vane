@@ -1,0 +1,11 @@
+{%- doc -%}
+  The four buttons that show the whole shop in one colour.
+{%- enddoc -%}
+<div class="tints" role="group" aria-label="{{ 'tint.label' | t }}">
+  <span class="tints-label" aria-hidden="true">{{ 'tint.label' | t }}</span>
+  <button type="button" data-tint-to="all" aria-pressed="true" title="{{ 'tint.all' | t }}"><i class="every"></i><span class="sr">{{ 'tint.all_help' | t }}</span></button>
+  {%- assign names = 'Cobalt,Tomato,Butter,Chalk' | split: ',' -%}
+  {%- for name in names -%}
+    <button type="button" data-tint-to="{{ name | handleize }}" aria-pressed="false" title="{{ name }}"><i style="--c: var(--{{ name | handleize }})"></i><span class="sr">{{ 'tint.one_help' | t: colour: name }}</span></button>
+  {%- endfor -%}
+</div>

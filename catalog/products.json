@@ -1,0 +1,615 @@
+[
+ {
+  "key": "halden",
+  "title": "Halden Table Lamp",
+  "slug": "new-lamp-2021",
+  "category": "lighting/table-lamps",
+  "price": 128,
+  "colours": [
+   "Cobalt",
+   "Tomato",
+   "Butter"
+  ],
+  "stock": [
+   14,
+   9,
+   6
+  ],
+  "facts": {
+   "Material": "Powder-coated steel",
+   "Size": "32 cm wide, 35 cm high",
+   "Weight": "2.4 kg",
+   "Care": "Wipe with a dry cloth",
+   "Bulb": "E27, 40 W maximum, not included",
+   "Cable": "1.8 m, switch on the cable"
+  },
+  "old": "HALDEN LAMP - back in stock!!! Lovely lamp for a side table.",
+  "sku": "LMP-HAL"
+ },
+ {
+  "key": "pip",
+  "title": "Pip Portable Lamp",
+  "slug": "pip-portable-lamp",
+  "category": "lighting/table-lamps",
+  "price": 64,
+  "colours": [
+   "Cobalt",
+   "Tomato",
+   "Chalk"
+  ],
+  "stock": [
+   40
+  ],
+  "facts": {
+   "Material": "Steel base, opal glass shade",
+   "Size": "17 cm wide, 26 cm high",
+   "Weight": "0.9 kg",
+   "Care": "Wipe with a dry cloth",
+   "Battery": "12 hours, charges by USB-C",
+   "Brightness": "Three levels"
+  },
+  "old": "Cordless!! Take it anywhere.",
+  "sku": "LMP-PIP",
+  "any_colour": true
+ },
+ {
+  "key": "pendant",
+  "title": "Bellows Pendant",
+  "slug": "bellows-pendant",
+  "category": "lighting/ceiling-lights",
+  "price": 95,
+  "colours": [
+   "Cobalt",
+   "Tomato",
+   "Butter"
+  ],
+  "stock": [
+   7,
+   5,
+   0
+  ],
+  "facts": {
+   "Material": "Ribbed steel",
+   "Size": "35 cm wide, 20 cm high",
+   "Weight": "1.6 kg",
+   "Care": "Wipe with a dry cloth",
+   "Bulb": "E27, 60 W maximum, not included",
+   "Cable": "2 m black fabric cable"
+  },
+  "old": "Pendant light. Electrician required.",
+  "sku": "LMP-BEL"
+ },
+ {
+  "key": "beam",
+  "title": "Beam Floor Lamp",
+  "slug": "beam-floor-lamp",
+  "category": "lighting/floor-lamps",
+  "price": 245,
+  "colours": [
+   "Cobalt",
+   "Chalk"
+  ],
+  "stock": [
+   3,
+   4
+  ],
+  "facts": {
+   "Material": "Steel stem, opal glass globes",
+   "Size": "29 cm wide, 149 cm high",
+   "Weight": "7.8 kg",
+   "Care": "Wipe with a dry cloth",
+   "Bulb": "Three G9 bulbs, included",
+   "Cable": "2.5 m, foot switch"
+  },
+  "old": "Statement floor lamp <b>with 3 globes</b>",
+  "sku": "LMP-BEA"
+ },
+ {
+  "key": "vase",
+  "title": "Ripple Vase",
+  "slug": "ripple-vase",
+  "category": "tableware/vases",
+  "price": 38,
+  "colours": [
+   "Cobalt",
+   "Butter",
+   "Chalk"
+  ],
+  "stock": [
+   12,
+   8,
+   15,
+   6,
+   2,
+   9
+  ],
+  "facts": {
+   "Material": "Glazed stoneware",
+   "Size": "Small 22 cm high, large 33 cm high",
+   "Weight": "0.8 kg small, 1.9 kg large",
+   "Care": "Dishwasher safe",
+   "Watertight": "Yes"
+  },
+  "old": "Our best selling vase - handmade look",
+  "sku": "VAS-RIP",
+  "sizes": {
+   "Small": 38,
+   "Large": 52
+  }
+ },
+ {
+  "key": "bobble",
+  "title": "Bobble Candlesticks, Set of 2",
+  "slug": "bobble-candlesticks",
+  "category": "home-accessories",
+  "price": 34,
+  "colours": [
+   "Cobalt",
+   "Tomato",
+   "Butter",
+   "Chalk"
+  ],
+  "stock": [
+   18,
+   22,
+   11,
+   16
+  ],
+  "facts": {
+   "Material": "Glazed stoneware",
+   "Size": "19 cm and 13 cm high",
+   "Weight": "0.7 kg for the pair",
+   "Care": "Wash by hand",
+   "Fits": "Standard 2.2 cm dinner candles, not included"
+  },
+  "old": "Set of 2 bobble candle sticks",
+  "sku": "CAN-BOB"
+ },
+ {
+  "key": "mug",
+  "title": "Everyday Mugs, Pair",
+  "slug": "everyday-mug",
+  "category": "tableware/mugs",
+  "price": 26,
+  "colours": [
+   "Cobalt",
+   "Tomato",
+   "Butter",
+   "Chalk"
+  ],
+  "stock": [
+   60,
+   48,
+   35,
+   52
+  ],
+  "facts": {
+   "Material": "Glazed stoneware",
+   "Size": "8 cm wide, 9.5 cm high",
+   "Weight": "0.7 kg for the pair",
+   "Care": "Dishwasher and microwave safe",
+   "Holds": "350 ml each"
+  },
+  "old": "mugs x2",
+  "sku": "MUG"
+ },
+ {
+  "key": "plates",
+  "title": "Rim Dinner Plates, Set of 4",
+  "slug": "rim-dinner-plates",
+  "category": "tableware/plates-bowls",
+  "price": 58,
+  "colours": [
+   "Cobalt",
+   "Tomato",
+   "Chalk"
+  ],
+  "stock": [
+   20,
+   17,
+   26
+  ],
+  "facts": {
+   "Material": "Glazed stoneware",
+   "Size": "28 cm wide",
+   "Weight": "2.9 kg for the set",
+   "Care": "Dishwasher and microwave safe"
+  },
+  "old": "Set of 4 plates. Eco friendly, the best plates you can buy",
+  "sku": "PLT-RIM"
+ },
+ {
+  "key": "bowl",
+  "title": "Wide Fruit Bowl",
+  "slug": "wide-fruit-bowl",
+  "category": "tableware/plates-bowls",
+  "price": 48,
+  "colours": [
+   "Cobalt",
+   "Chalk",
+   "Butter"
+  ],
+  "stock": [
+   9,
+   14,
+   7
+  ],
+  "facts": {
+   "Material": "Glazed stoneware",
+   "Size": "34 cm wide, 13 cm high",
+   "Weight": "1.7 kg",
+   "Care": "Dishwasher safe"
+  },
+  "old": "Big bowl",
+  "sku": "BWL-WID"
+ },
+ {
+  "key": "carafe",
+  "title": "Ribbed Carafe and Two Glasses",
+  "slug": "ribbed-carafe",
+  "category": "tableware/glassware",
+  "price": 42,
+  "colours": [
+   "Clear",
+   "Cobalt"
+  ],
+  "stock": [
+   25,
+   13
+  ],
+  "facts": {
+   "Material": "Ribbed glass",
+   "Size": "Carafe 27 cm high, glasses 10 cm high",
+   "Weight": "1.1 kg for the set",
+   "Care": "Wash by hand",
+   "Holds": "Carafe 1 litre, glasses 250 ml each"
+  },
+  "old": "Carafe set w/ 2 glasses",
+  "sku": "GLS-CAR"
+ },
+ {
+  "key": "mills",
+  "title": "Skittle Salt and Pepper Mills",
+  "slug": "skittle-mills",
+  "category": "kitchen",
+  "price": 46,
+  "colours": [
+   "Cobalt",
+   "Tomato"
+  ],
+  "stock": [
+   19,
+   12
+  ],
+  "facts": {
+   "Material": "Lacquered beech and oiled oak",
+   "Size": "30 cm and 23 cm high",
+   "Weight": "0.9 kg for the pair",
+   "Care": "Wipe with a dry cloth",
+   "Grinder": "Ceramic, adjustable"
+  },
+  "old": "Salt &amp; pepper mills",
+  "sku": "KIT-SKI"
+ },
+ {
+  "key": "kettle",
+  "title": "Whistle Kettle",
+  "slug": "whistle-kettle-1-8l",
+  "category": "kitchen",
+  "price": 72,
+  "colours": [
+   "Butter",
+   "Cobalt",
+   "Tomato"
+  ],
+  "stock": [
+   10,
+   8,
+   -2
+  ],
+  "facts": {
+   "Material": "Enamelled steel, oak handle",
+   "Size": "30 cm wide with spout, 27 cm high",
+   "Weight": "1.5 kg",
+   "Care": "Wash by hand",
+   "Holds": "1.8 litres",
+   "Hob": "Gas, electric and induction"
+  },
+  "old": "Works on induction. Whistles when boiled",
+  "sku": "KIT-KET"
+ },
+ {
+  "key": "mirror",
+  "title": "Scallop Mirror",
+  "slug": "scallop-mirror",
+  "category": "home-accessories/mirrors",
+  "price": 165,
+  "colours": [
+   "Cobalt",
+   "Tomato",
+   "Butter"
+  ],
+  "stock": [
+   4,
+   6,
+   3
+  ],
+  "facts": {
+   "Material": "Lacquered beech frame, mirrored glass",
+   "Size": "60 cm wide, 87 cm high",
+   "Weight": "6.2 kg",
+   "Care": "Wipe with a dry cloth",
+   "Fixing": "Two wall hooks, included"
+  },
+  "old": "Wavy mirror as seen on Instagram",
+  "sku": "MIR-SCA"
+ },
+ {
+  "key": "table",
+  "title": "Stack Side Table",
+  "slug": "stack-side-table-2",
+  "category": "furniture",
+  "price": 149,
+  "colours": [
+   "Tomato",
+   "Butter",
+   "Cobalt"
+  ],
+  "stock": [
+   5,
+   8,
+   6
+  ],
+  "facts": {
+   "Material": "Lacquered beech",
+   "Size": "41 cm wide, 36 cm high",
+   "Weight": "6.8 kg",
+   "Care": "Wipe with a damp cloth",
+   "Assembly": "Arrives assembled"
+  },
+  "old": "Side table / plant stand / bedside",
+  "sku": "FUR-STA"
+ },
+ {
+  "key": "chair",
+  "title": "Bolster Chair",
+  "slug": "bolster-chair",
+  "category": "furniture",
+  "price": 795,
+  "colours": [
+   "Cobalt",
+   "Tomato",
+   "Butter"
+  ],
+  "stock": [
+   2,
+   0,
+   1
+  ],
+  "facts": {
+   "Material": "Wool blend cover, chromed steel frame",
+   "Size": "69 cm wide, 77 cm high",
+   "Weight": "19 kg",
+   "Care": "Professional clean only",
+   "Assembly": "Arrives assembled",
+   "Delivery": "Two-person delivery to a room you choose"
+  },
+  "old": "Statement chair. 6-8 WEEK LEAD TIME",
+  "sku": "FUR-BOL",
+  "backorder": true
+ },
+ {
+  "key": "cushion",
+  "title": "Piped Cushion",
+  "slug": "piped-cushion",
+  "category": "soft-furnishings",
+  "price": 36,
+  "colours": [
+   "Cobalt",
+   "Tomato",
+   "Butter",
+   "Chalk"
+  ],
+  "stock": [
+   30,
+   28,
+   24,
+   31
+  ],
+  "facts": {
+   "Material": "Wool blend cover, feather filling",
+   "Size": "48 cm square",
+   "Weight": "1.1 kg",
+   "Care": "Dry clean the cover",
+   "Closure": "Hidden zip"
+  },
+  "old": "Cushion with contrast piping. Inner included",
+  "sku": "SOF-CUS"
+ },
+ {
+  "key": "throw",
+  "title": "Fringed Throw",
+  "slug": "fringed-throw",
+  "category": "soft-furnishings",
+  "price": 88,
+  "colours": [
+   "Cobalt",
+   "Butter",
+   "Chalk"
+  ],
+  "stock": [
+   11,
+   6,
+   17
+  ],
+  "facts": {
+   "Material": "Lambswool",
+   "Size": "130 cm by 180 cm",
+   "Weight": "1.2 kg",
+   "Care": "Wash by hand in cool water",
+   "Woven": "In Yorkshire"
+  },
+  "old": "SALE!! Gorgeous throw",
+  "sku": "SOF-THR",
+  "sale": 66
+ },
+ {
+  "key": "rug",
+  "title": "Target Rug",
+  "slug": "target-rug-160",
+  "category": "soft-furnishings/rugs",
+  "price": 310,
+  "colours": [
+   "Tomato",
+   "Cobalt"
+  ],
+  "stock": [
+   3,
+   5
+  ],
+  "facts": {
+   "Material": "Wool pile, cotton backing",
+   "Size": "160 cm across",
+   "Weight": "8.5 kg",
+   "Care": "Vacuum gently",
+   "Pile": "1.2 cm"
+  },
+  "old": "Round rug 160cm",
+  "sku": "SOF-RUG"
+ },
+ {
+  "key": "clock",
+  "title": "Dot Wall Clock",
+  "slug": "dot-wall-clock",
+  "category": "home-accessories/clocks",
+  "price": 68,
+  "colours": [
+   "Tomato",
+   "Cobalt",
+   "Chalk"
+  ],
+  "stock": [
+   15,
+   9,
+   8
+  ],
+  "facts": {
+   "Material": "Lacquered beech, steel hands",
+   "Size": "38 cm wide",
+   "Weight": "1.4 kg",
+   "Care": "Wipe with a dry cloth",
+   "Movement": "Silent sweep, one AA battery, not included"
+  },
+  "old": "Clock (silent)",
+  "sku": "CLK-DOT",
+  "no_price": "Chalk"
+ },
+ {
+  "key": "tray",
+  "title": "Loop Tray",
+  "slug": "loop-tray",
+  "category": "kitchen",
+  "price": 44,
+  "colours": [
+   "Oak"
+  ],
+  "stock": [
+   21,
+   13
+  ],
+  "facts": {
+   "Material": "Oiled oak, lacquered steel handles",
+   "Size": "Small 32 cm by 22 cm, large 43 cm by 29 cm",
+   "Weight": "0.9 kg small, 1.4 kg large",
+   "Care": "Wipe with a damp cloth"
+  },
+  "old": "Oak tray w/ blue handles",
+  "sku": "KIT-TRA",
+  "sizes": {
+   "Small": 44,
+   "Large": 54
+  },
+  "no_colour": true
+ },
+ {
+  "key": "tins",
+  "title": "Kitchen Canisters, Set of 3",
+  "slug": "kitchen-canisters",
+  "category": "kitchen",
+  "price": 44,
+  "colours": [
+   "Cobalt"
+  ],
+  "stock": [
+   33
+  ],
+  "facts": {
+   "Material": "Lacquered steel, oak knobs",
+   "Size": "22 cm, 16 cm and 12 cm high",
+   "Weight": "1.3 kg for the set",
+   "Care": "Wash by hand",
+   "Seal": "Silicone ring in each lid"
+  },
+  "old": "Set of 3 tins",
+  "sku": "KIT-CAN",
+  "no_colour": true
+ },
+ {
+  "key": "planter",
+  "title": "Footed Planter",
+  "slug": "footed-planter",
+  "category": "home-accessories",
+  "price": 56,
+  "colours": [
+   "Chalk",
+   "Cobalt",
+   "Tomato"
+  ],
+  "stock": [
+   16,
+   12,
+   10
+  ],
+  "facts": {
+   "Material": "Matt stoneware, oak feet",
+   "Size": "26 cm wide, 22 cm high",
+   "Weight": "3.1 kg",
+   "Care": "Wipe with a damp cloth",
+   "Drainage": "No hole, use a lined pot",
+   "Plant": "Not included"
+  },
+  "old": "Planter for indoors. Plant not incl.",
+  "sku": "HOM-PLA"
+ },
+ {
+  "key": "candle",
+  "title": "Evening Candle",
+  "slug": "evening-candle",
+  "category": "home-accessories",
+  "price": 24,
+  "colours": [
+   "Cobalt",
+   "Tomato",
+   "Butter"
+  ],
+  "stock": [
+   44,
+   39,
+   51
+  ],
+  "facts": {
+   "Material": "Soy wax in a glazed stoneware pot, oak lid",
+   "Size": "9 cm wide, 13 cm high",
+   "Weight": "0.6 kg",
+   "Care": "Trim the wick before each use",
+   "Burns": "40 hours"
+  },
+  "old": "Candles: fig, tomato leaf, lemon",
+  "sku": "CAN-EVE",
+  "scents": {
+   "Cobalt": "Fig",
+   "Tomato": "Tomato leaf",
+   "Butter": "Lemon"
+  }
+ }
+]

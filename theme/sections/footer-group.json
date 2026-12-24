@@ -1,0 +1,1 @@
+{ "type": "footer", "name": "Footer", "sections": { "footer": { "type": "footer", "settings": { "menu": "help", "address": "<p>4 Tanner Row, Ashcombe<br/>Tuesday to Saturday, 10am to 5pm</p>", "email": "hello@mossopandvane.example", "phone": "01632 960177" } } }, "order": ["footer"] }

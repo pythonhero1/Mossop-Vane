@@ -1,0 +1,16 @@
+const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+// ---- a dot for every order
+const wall = $('[data-wall]');
+if (wall) {
+  const orders = JSON.parse($('[data-orders]').textContent), say = $('[data-wall-say]'), first = say.innerHTML, c = wall.getContext('2d'), max = Math.max(...orders.map(o => o[1])); let bit = 0, at = -1, cols, size, grow = 0;
+  const gbp = p => '£' + (p / 100).toLocaleString('en-GB', { minimumFractionDigits: 2 }), draw = () => { const w = wall.clientWidth, d = Math.min(2, devicePixelRatio || 1); size = Math.max(11, Math.min(24, Math.sqrt(w * Math.min(480, innerHeight * .6) / orders.length))); cols = Math.floor(w / size); const h = Math.ceil(orders.length / cols) * size; wall.style.height = h + 'px'; wall.width = w * d; wall.height = h * d; c.scale(d, d);
+    orders.forEach(([, t, f], i) => { const on = bit && f & bit, r = size * (.17 + .29 * Math.sqrt(t / max)) * (on || i === at ? 1.35 : 1) * Math.min(1, Math.max(0, grow * 2 - i / orders.length)); c.beginPath(); c.arc((i % cols + .5) * size, (Math.floor(i / cols) + .5) * size, Math.min(r, size * .5), 0, 7); c.fillStyle = i === at ? '#151a3c' : on ? '#e23a22' : bit ? '#c9d2f4' : '#1c3ccf'; c.fill(); }); };
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, start = performance.now(), step = t => { grow = still ? 1 : Math.min(1, (t - start) / 1100); draw(); if (grow < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); addEventListener('resize', draw);
+  const bits = [[1, 'would have been a penny out'], [2, 'had a refund'], [4, 'cancelled'], [8, 'held a deleted product']]; wall.addEventListener('pointermove', e => { const b = wall.getBoundingClientRect(), i = Math.floor((e.clientY - b.top) / size) * cols + Math.floor((e.clientX - b.left) / size); if (i === at || !orders[i]) return; at = i; const [name, t, f] = orders[i], more = bits.filter(x => f & x[0]).map(x => x[1]); say.innerHTML = `Order <b>${name}</b>: <b>${gbp(t)}</b> in both stores${more.length ? ', ' + more.join(', ') : ''}.`; draw(); }); wall.addEventListener('pointerleave', () => { at = -1; say.innerHTML = first; draw(); });
+  for (const b of $$('[data-bit]')) b.addEventListener('click', () => { bit = bit === +b.dataset.bit ? 0 : +b.dataset.bit; for (const x of $$('[data-bit]')) x.setAttribute('aria-pressed', +x.dataset.bit === bit); draw(); });
+}
+// ---- where does an old address go?
+const form = $('[data-try]');
+if (form) { const map = JSON.parse($('[data-redirects]').textContent), out = $('[data-goes-to]'), go = () => { let p = $('#old').value.trim(); try { p = new URL(p, 'http://x').pathname; } catch { /* keep what was typed */ } p = p.replace(/(.)\/$/, '$1'); const t = map[p]; out.replaceChildren(); if (!t) { out.textContent = 'That address wasn’t in the old store, so it shows the “not found” page.'; return; } const a = document.createElement('a'); a.href = t; a.textContent = decodeURIComponent(t.replace(/\+/g, ' ')); out.append('Goes to ', a); }; form.addEventListener('submit', e => { e.preventDefault(); go(); }); for (const b of $$('[data-eg]')) b.addEventListener('click', () => { $('#old').value = b.dataset.eg; go(); }); }
+// ---- before and after
+for (const s of $$('[data-slide]')) $('input', s).addEventListener('input', e => s.style.setProperty('--at', e.target.value + '%'));

@@ -1,0 +1,10 @@
+{%- doc -%}
+  A 3D model that only loads when somebody asks for it.
+  @param {product} product - A product with a 3D model
+{%- enddoc -%}
+{%- assign model = product.media | where: 'media_type', 'model' | first -%}
+{%- if model -%}
+  <template data-model>{{ model | model_viewer_tag: image_size: '1000x', reveal: 'auto', toggleable: false, data-model-id: model.id }}</template>
+  <button class="turn" type="button" data-turn data-back="{{ 'product.back_photo' | t }}">{% render 'icon', name: 'turn' %}<span>{{ 'product.turn' | t }}</span></button>
+  <p class="turn-help" data-turn-help hidden>{{ 'product.drag' | t }}</p>
+{%- endif -%}

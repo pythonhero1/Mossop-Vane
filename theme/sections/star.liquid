@@ -1,0 +1,18 @@
+{%- assign product = section.settings.product -%}
+{%- if product -%}
+<section class="star" data-stage aria-labelledby="star-{{ section.id }}">
+  <div class="star-pic" data-stage-pic>
+    {%- assign image = section.settings.image | default: product.featured_image -%}
+    {{ image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '480,640,1000', sizes: '(min-width: 800px) 58vw, 100vw', alt: image.alt }}
+    {% render 'turn', product: product %}
+  </div>
+  <div class="star-words">
+    <h2 id="star-{{ section.id }}">{{ section.settings.title }}</h2>
+    <div class="star-text">{{ product.description }}</div>
+    <p class="star-buy"><a class="btn" href="{{ product.url }}">{{ product.title }}</a>{% render 'price', item: product %}</p>
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{ "name": "Star product", "settings": [ { "type": "product", "id": "product", "label": "Product" }, { "type": "text", "id": "title", "label": "Heading" }, { "type": "image_picker", "id": "image", "label": "Picture", "info": "Leave empty to use the product’s first picture" } ], "presets": [ { "name": "Star product" } ] }
+{% endschema %}

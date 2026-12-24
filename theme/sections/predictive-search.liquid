@@ -1,0 +1,8 @@
+{%- if predictive_search.performed -%}
+  {%- if predictive_search.resources.products.size > 0 -%}
+    <div class="find-grid">{%- for product in predictive_search.resources.products -%}{% render 'card', product: product, sizes: '180px' %}{%- endfor -%}</div>
+  {%- else -%}<p class="find-none">{{ 'search.none' | t: terms: predictive_search.terms }}</p>{%- endif -%}
+{%- endif -%}
+{% schema %}
+{ "name": "Search suggestions", "settings": [] }
+{% endschema %}

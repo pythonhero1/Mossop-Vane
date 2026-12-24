@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-article",
+      "settings": {
+        "colour": "pink",
+        "collection": "all",
+        "title": "From the shop"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,5 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import { run, check } from '../copy/check.mjs';
+const j = f => JSON.parse(readFileSync(new URL('../copy/' + f, import.meta.url))), goods = JSON.parse(readFileSync(new URL('../catalog/products.json', import.meta.url)));
+test('every approved description passes', () => assert.deepEqual(run(j('approved.json')).filter(r => r.problems.length), []));
+test('the first drafts did not all pass, and every one that failed was changed', () => { const bad = run(j('drafts.json')).filter(r => r.problems.length).map(r => r.handle), changes = j('changes.json'); assert.equal(bad.length, 10); for (const h of bad) assert.ok(changes[h], h); });
+test('the shop’s old claims would be stopped', () => { const plates = goods.find(g => g.key === 'plates'); const p = check('Eco friendly, and the best plates you can buy, handmade in 1950!', plates).join(); for (const w of ['eco friendly', 'best', 'handmade', '1950', 'words', 'shouts']) assert.ok(p.includes(w), w); });

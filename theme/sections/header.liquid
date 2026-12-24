@@ -1,0 +1,35 @@
+<header class="head" data-head>
+  <button class="head-menu" type="button" data-open="menu" aria-expanded="false" aria-controls="menu">{% render 'icon', name: 'menu' %}<span class="sr">{{ 'general.menu' | t }}</span></button>
+  <nav class="head-nav" aria-label="{{ 'general.menu' | t }}">
+    {%- for link in section.settings.menu.links -%}<a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a>{%- endfor -%}
+  </nav>
+  <a class="mark" href="{{ routes.root_url }}">Mossop<b>&amp;</b>Vane</a>
+  <div class="head-tools">
+    {% render 'tints' %}
+    <button type="button" data-open="search" aria-expanded="false" aria-controls="search">{% render 'icon', name: 'search' %}<span class="sr">{{ 'general.search' | t }}</span></button>
+    <a class="bag" href="{{ routes.cart_url }}" data-open="bag">{% render 'icon', name: 'bag' %}<span class="sr">{{ 'cart.open' | t }}</span><b data-bag-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</b></a>
+  </div>
+</header>
+<dialog class="menu" id="menu" aria-label="{{ 'general.menu' | t }}">
+  <button class="shut" type="button" data-close>{% render 'icon', name: 'close' %}<span class="sr">{{ 'general.close' | t }}</span></button>
+  <nav>
+    {%- for link in section.settings.menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+    <a class="small" href="{{ routes.search_url }}">{{ 'general.search' | t }}</a>
+  </nav>
+  {% render 'tints' %}
+</dialog>
+<dialog class="find" id="search" aria-label="{{ 'search.title' | t }}">
+  <form action="{{ routes.search_url }}" role="search">
+    <label class="sr" for="find-q">{{ 'search.placeholder' | t }}</label>
+    <input id="find-q" type="search" name="q" placeholder="{{ 'search.placeholder' | t }}" autocomplete="off" data-suggest="{{ routes.predictive_search_url }}">
+    <input type="hidden" name="type" value="product">
+    <button type="submit">{% render 'icon', name: 'arrow' %}<span class="sr">{{ 'search.submit' | t }}</span></button>
+  </form>
+  <button class="shut" type="button" data-close>{% render 'icon', name: 'close' %}<span class="sr">{{ 'general.close' | t }}</span></button>
+  <div class="find-out" data-suggest-out aria-live="polite">
+    <p class="find-try"><span>{{ 'search.try' | t }}</span>{% assign words = section.settings.words | split: ',' %}{% for word in words %}<a href="{{ routes.search_url }}?type=product&q={{ word | strip | url_encode }}">{{ word | strip }}</a>{% endfor %}</p>
+  </div>
+</dialog>
+{% schema %}
+{ "name": "Header", "settings": [ { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }, { "type": "text", "id": "words", "label": "Search suggestions, with commas", "default": "lamp, stoneware, oak, wool" } ], "enabled_on": { "groups": ["header"] } }
+{% endschema %}

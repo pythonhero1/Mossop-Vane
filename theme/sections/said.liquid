@@ -1,0 +1,15 @@
+<section class="said" aria-labelledby="said-{{ section.id }}">
+  <h2 id="said-{{ section.id }}">{{ section.settings.title }}</h2>
+  <ul>
+    {%- assign shown = 0 -%}{%- assign seen = '' -%}
+    {%- for review in metaobjects.review.values -%}
+      {%- if review.rating.value == 5 and review.body.value.size > section.settings.least and shown < section.settings.count -%}{%- unless seen contains review.body.value -%}{%- assign seen = seen | append: review.body.value -%}
+        {%- assign shown = shown | plus: 1 -%}{%- assign product = review.product.value -%}
+        <li><blockquote>{{ review.body.value }}</blockquote><p>{{ review.name.value }}, <a href="{{ product.url }}">{{ product.title }}</a></p></li>{%- endunless -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+</section>
+{% schema %}
+{ "name": "What people said", "settings": [ { "type": "text", "id": "title", "label": "Heading", "default": "From people who own one" }, { "type": "range", "id": "count", "label": "How many", "min": 2, "max": 6, "step": 1, "default": 3 }, { "type": "range", "id": "least", "label": "Shortest review, in letters", "min": 0, "max": 100, "step": 5, "default": 30 } ], "presets": [ { "name": "What people said" } ] }
+{% endschema %}

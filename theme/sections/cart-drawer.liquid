@@ -1,0 +1,6 @@
+<dialog class="drawer" id="bag" aria-labelledby="bag-title" data-section="{{ section.id }}">
+  <div class="drawer-in" data-bag>{% render 'bag-lines', cart: cart, id: 'bag-title' %}</div>
+</dialog>
+{% schema %}
+{ "name": "Bag", "settings": [] }
+{% endschema %}

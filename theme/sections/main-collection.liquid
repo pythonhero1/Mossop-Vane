@@ -1,0 +1,12 @@
+<div data-results>
+  {%- paginate collection.products by 24 -%}
+  <header class="shelf-head" data-shelf="{{ collection.handle }}"><h1>{{ collection.title }}</h1><p>{{ 'collection.count' | t: count: collection.products_count }}</p></header>
+  {% render 'filters', results: collection, sort: collection.sort_by, default_sort: collection.default_sort_by, options: collection.sort_options %}
+  {%- if collection.products.size == 0 -%}<p class="none">{{ 'collection.none' | t }} <a href="{{ collection.url }}">{{ 'collection.clear' | t }}</a></p>
+  {%- else -%}<div class="grid wide">{%- for product in collection.products -%}{%- if forloop.index <= 4 -%}{% render 'card', product: product, first: true %}{%- else -%}{% render 'card', product: product %}{%- endif -%}{%- endfor -%}</div>{%- endif -%}
+  {%- if paginate.pages > 1 -%}<nav class="pages">{%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">{{ 'general.previous' | t }}</a>{%- endif -%}<span>{{ 'general.page_of' | t: page: paginate.current_page, pages: paginate.pages }}</span>{%- if paginate.next -%}<a href="{{ paginate.next.url }}">{{ 'general.next' | t }}</a>{%- endif -%}</nav>{%- endif -%}
+  {%- endpaginate -%}
+</div>
+{% schema %}
+{ "name": "Collection", "settings": [] }
+{% endschema %}

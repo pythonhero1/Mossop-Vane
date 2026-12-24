@@ -1,0 +1,10 @@
+{%- doc -%}
+  @param {object} item - A product or a variant
+{%- enddoc -%}
+{%- if item.compare_at_price > item.price -%}
+  <span class="price sale"><span class="sr">{{ 'product.now' | t }}</span> <b>{{ item.price | money_without_trailing_zeros }}</b> <span class="sr">{{ 'product.was' | t }}</span> <s>{{ item.compare_at_price | money_without_trailing_zeros }}</s></span>
+{%- elsif item.price_varies -%}
+  {%- assign low = item.price_min | money_without_trailing_zeros -%}<span class="price">{{ 'product.from' | t: price: low }}</span>
+{%- else -%}
+  <span class="price">{{ item.price | money_without_trailing_zeros }}</span>
+{%- endif -%}

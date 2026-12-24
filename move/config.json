@@ -1,0 +1,24 @@
+{
+ "old": "http://localhost:8830",
+ "currency": "GBP",
+ "vat": 0.2,
+ "orderPrefix": "#",
+ "vendor": "Mossop & Vane",
+ "pictures": "https://REPLACE-WITH-PICTURE-HOST/img/goods/",
+ "collections": {
+  "lighting": "Lighting", "tableware": "Tableware", "kitchen": "Kitchen", "furniture": "Furniture", "soft-furnishings": "Soft furnishings", "home-accessories": "Accessories"
+ },
+ "types": { "home-accessories": { "bobble-candlesticks": "Candles", "evening-candle": "Candles", "footed-planter": "Planters" }, "kitchen": { "skittle-mills": "Mills", "whistle-kettle-1-8l": "Kettles", "loop-tray": "Trays", "kitchen-canisters": "Storage" }, "furniture": { "stack-side-table-2": "Tables", "bolster-chair": "Chairs" }, "soft-furnishings": { "piped-cushion": "Cushions", "fringed-throw": "Throws" } },
+ "handles": { "new-lamp-2021": "halden-table-lamp", "everyday-mug": "everyday-mugs", "whistle-kettle-1-8l": "whistle-kettle", "stack-side-table-2": "stack-side-table", "target-rug-160": "target-rug" },
+ "colours": ["Cobalt", "Tomato", "Butter", "Chalk", "Clear"],
+ "leads": { "halden-table-lamp": "Tomato", "beam-floor-lamp": "Chalk", "bobble-candlesticks": "Tomato", "everyday-mugs": "Butter", "wide-fruit-bowl": "Butter", "ribbed-carafe": "Clear", "skittle-mills": "Tomato", "whistle-kettle": "Butter", "scallop-mirror": "Tomato", "stack-side-table": "Butter", "piped-cushion": "Tomato", "fringed-throw": "Butter", "target-rug": "Tomato", "dot-wall-clock": "Tomato" },
+ "leave": { "test-product-do-not-buy": ["a test product was on sale to the public", "/collections/all"], "ripple-vase-copy": ["a duplicate of Ripple Vase", "/products/ripple-vase"], "gift-voucher-50": ["Shopify has its own gift cards, so vouchers are set up there", "/collections/all"] },
+ "templates": { "contact": "contact", "about": "about" },
+ "pages": { "about-us-2": "about", "delivery-information": "delivery", "returns-policy": "returns", "contact": "contact", "shop": "/collections/all", "cart": "/cart", "checkout": "/cart", "my-account": "/account" },
+ "models": { "at": "https://REPLACE-WITH-PICTURE-HOST/models/", "products": ["bolster-chair", "halden-table-lamp", "whistle-kettle", "ripple-vase", "stack-side-table"] },
+ "menus": [
+  { "handle": "shop", "title": "Shop", "items": [["Lighting", "lighting"], ["Tableware", "tableware"], ["Kitchen", "kitchen"], ["Furniture", "furniture"], ["Soft furnishings", "soft-furnishings"], ["Accessories", "home-accessories"]] },
+  { "handle": "help", "title": "Help", "items": [["Delivery", "/pages/delivery"], ["Returns", "/pages/returns"], ["Contact", "/pages/contact"], ["About us", "/pages/about"], ["Journal", "/blogs/journal"]] }
+ ],
+ "blog": { "handle": "journal", "title": "Journal", "author": "Mossop & Vane" }
+}

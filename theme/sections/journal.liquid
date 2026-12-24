@@ -1,0 +1,10 @@
+{%- assign blog = section.settings.blog -%}
+{%- if blog.articles.size > 0 -%}
+<section class="journal" aria-labelledby="journal-{{ section.id }}">
+  <h2 id="journal-{{ section.id }}">{{ section.settings.title }}</h2>
+  <ol>{%- for article in blog.articles limit: 3 -%}<li><a href="{{ article.url }}"><time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%-d %B' }}</time><b>{{ article.title }}</b><span>{{ article.content | strip_html | truncatewords: 16 }}</span>{% render 'icon', name: 'arrow' %}</a></li>{%- endfor -%}</ol>
+</section>
+{%- endif -%}
+{% schema %}
+{ "name": "Journal", "settings": [ { "type": "text", "id": "title", "label": "Heading", "default": "From the journal" }, { "type": "blog", "id": "blog", "label": "Blog" } ], "presets": [ { "name": "Journal" } ] }
+{% endschema %}

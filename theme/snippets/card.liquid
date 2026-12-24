@@ -1,0 +1,41 @@
+{%- doc -%}
+  One product in a grid. Holds a picture for each colour, so the shop can be seen in one colour without asking the server again.
+  @param {product} product - The product
+  @param {string} [sizes] - How wide the picture will be
+  @param {boolean} [first] - Load the picture straight away
+{%- enddoc -%}
+{%- liquid
+  assign sizes = sizes | default: '(min-width: 1200px) 25vw, (min-width: 700px) 33vw, 50vw'
+  assign option = product.options_by_name['Colour'] | default: product.options_by_name['Scent']
+  assign looks = option.values
+  capture has
+    for value in looks
+      if value.variant
+        echo value.name | handleize
+        echo ' '
+      endif
+    endfor
+  endcapture
+  if first
+    assign load = 'eager'
+  else
+    assign load = 'lazy'
+  endif
+-%}
+<article class="card" data-has="{{ has | strip }}">
+  <a href="{{ product.url }}">
+    <span class="card-pic">
+      {%- if option and looks.size > 0 -%}
+        {%- for value in looks -%}
+          {%- assign image = value.variant.featured_image | default: product.featured_image -%}
+          {{- image | image_url: width: 1000 | image_tag: loading: load, sizes: sizes, widths: '320,480,640,1000', data-look: value.name, data-variant: value.variant.id, alt: image.alt -}}
+        {%- endfor -%}
+      {%- elsif product.featured_image -%}
+        {{- product.featured_image | image_url: width: 1000 | image_tag: loading: load, sizes: sizes, widths: '320,480,640,1000', data-look: 'one', alt: product.featured_image.alt -}}
+      {%- endif -%}
+      {%- if product.available == false -%}<em class="flag">{{ 'product.sold_out' | t }}</em>{%- elsif product.compare_at_price > product.price -%}<em class="flag hot">{{ 'product.sale' | t }}</em>{%- endif -%}
+    </span>
+    <span class="card-words"><span class="card-name">{{ product.title }}</span>{% render 'price', item: product %}</span>
+  </a>
+  {%- if looks.size > 1 -%}<p class="dots"><span class="sr">{{ 'product.colours' | t: count: looks.size }}</span>{%- for value in looks -%}{%- assign tone = value.name | handleize -%}<i class="dot-{{ tone }}"></i>{%- endfor -%}</p>{%- endif -%}
+</article>

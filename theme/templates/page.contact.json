@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "form": true,
+        "colour": "cobalt",
+        "image": "shopify://shop_images/halden-table-lamp-butter.jpg"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

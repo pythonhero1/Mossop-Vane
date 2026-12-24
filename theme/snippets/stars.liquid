@@ -1,0 +1,4 @@
+{%- doc -%}
+  @param {number} rating - Out of 5
+{%- enddoc -%}
+<span class="stars" style="--r: {{ rating | times: 20 }}%"><span class="sr">{{ 'product.stars' | t: rating: rating }}</span></span>

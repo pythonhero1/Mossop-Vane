@@ -1,0 +1,39 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-blog",
+      "blocks": {
+        "stone": {
+          "type": "picture",
+          "settings": {
+            "image": "shopify://shop_images/rim-dinner-plates-cobalt.jpg",
+            "colour": "tomato"
+          }
+        },
+        "pend": {
+          "type": "picture",
+          "settings": {
+            "image": "shopify://shop_images/bellows-pendant-cobalt.jpg",
+            "colour": "tomato"
+          }
+        },
+        "room": {
+          "type": "picture",
+          "settings": {
+            "image": "shopify://shop_images/bolster-chair-cobalt.jpg",
+            "colour": "butter"
+          }
+        }
+      },
+      "block_order": [
+        "stone",
+        "pend",
+        "room"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

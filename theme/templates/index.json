@@ -1,0 +1,253 @@
+{
+  "sections": {
+    "room": {
+      "type": "room",
+      "blocks": {
+        "chair": {
+          "type": "spot",
+          "settings": {
+            "product": "bolster-chair",
+            "x": 38,
+            "y": 73
+          }
+        },
+        "lamp": {
+          "type": "spot",
+          "settings": {
+            "product": "halden-table-lamp",
+            "x": 61,
+            "y": 69
+          }
+        },
+        "beam": {
+          "type": "spot",
+          "settings": {
+            "product": "beam-floor-lamp",
+            "x": 26,
+            "y": 36
+          }
+        },
+        "pendant": {
+          "type": "spot",
+          "settings": {
+            "product": "bellows-pendant",
+            "x": 61,
+            "y": 39
+          }
+        },
+        "clock": {
+          "type": "spot",
+          "settings": {
+            "product": "dot-wall-clock",
+            "x": 46,
+            "y": 40
+          }
+        },
+        "mirror": {
+          "type": "spot",
+          "settings": {
+            "product": "scallop-mirror",
+            "x": 68,
+            "y": 55
+          }
+        },
+        "vase": {
+          "type": "spot",
+          "settings": {
+            "product": "ripple-vase",
+            "x": 81,
+            "y": 66
+          }
+        },
+        "planter": {
+          "type": "spot",
+          "settings": {
+            "product": "footed-planter",
+            "x": 14,
+            "y": 83
+          }
+        },
+        "rug": {
+          "type": "spot",
+          "settings": {
+            "product": "target-rug",
+            "x": 47,
+            "y": 92
+          }
+        },
+        "table": {
+          "type": "spot",
+          "settings": {
+            "product": "stack-side-table",
+            "x": 60,
+            "y": 90
+          }
+        }
+      },
+      "block_order": [
+        "chair",
+        "lamp",
+        "beam",
+        "pendant",
+        "clock",
+        "mirror",
+        "vase",
+        "planter",
+        "rug",
+        "table"
+      ],
+      "settings": {
+        "title": "Four colours that get along",
+        "text": "Lamps, pots and furniture that still go together when you buy them years apart.",
+        "day": "shopify://shop_images/room-day.jpg",
+        "night": "shopify://shop_images/room-night.jpg",
+        "switch": "Turn on the lamps"
+      }
+    },
+    "hue": {
+      "type": "one-colour",
+      "blocks": {
+        "cobalt": {
+          "type": "colour",
+          "settings": {
+            "colour": "Cobalt"
+          }
+        },
+        "tomato": {
+          "type": "colour",
+          "settings": {
+            "colour": "Tomato"
+          }
+        },
+        "butter": {
+          "type": "colour",
+          "settings": {
+            "colour": "Butter"
+          }
+        },
+        "chalk": {
+          "type": "colour",
+          "settings": {
+            "colour": "Chalk"
+          }
+        }
+      },
+      "block_order": [
+        "cobalt",
+        "tomato",
+        "butter",
+        "chalk"
+      ],
+      "settings": {
+        "title": "Pick a colour. The whole shop follows.",
+        "collection": "all"
+      }
+    },
+    "shelves": {
+      "type": "shelves",
+      "blocks": {
+        "a": {
+          "type": "shelf",
+          "settings": {
+            "collection": "lighting",
+            "image": "shopify://shop_images/halden-table-lamp-butter.jpg",
+            "shape": "tall",
+            "colour": "cobalt",
+            "ink": "light"
+          }
+        },
+        "b": {
+          "type": "shelf",
+          "settings": {
+            "collection": "tableware",
+            "image": "shopify://shop_images/ripple-vase-cobalt.jpg",
+            "shape": "small",
+            "colour": "butter",
+            "ink": "dark"
+          }
+        },
+        "c": {
+          "type": "shelf",
+          "settings": {
+            "collection": "kitchen",
+            "image": "shopify://shop_images/whistle-kettle-butter.jpg",
+            "shape": "small",
+            "colour": "sky",
+            "ink": "light"
+          }
+        },
+        "d": {
+          "type": "shelf",
+          "settings": {
+            "collection": "furniture",
+            "image": "shopify://shop_images/stack-side-table-tomato.jpg",
+            "shape": "wide",
+            "colour": "sky",
+            "ink": "dark"
+          }
+        },
+        "e": {
+          "type": "shelf",
+          "settings": {
+            "collection": "soft-furnishings",
+            "image": "shopify://shop_images/fringed-throw-butter.jpg",
+            "shape": "small",
+            "colour": "cobalt",
+            "ink": "light"
+          }
+        },
+        "f": {
+          "type": "shelf",
+          "settings": {
+            "collection": "home-accessories",
+            "image": "shopify://shop_images/bobble-candlesticks-tomato.jpg",
+            "shape": "small",
+            "colour": "butter",
+            "ink": "dark"
+          }
+        }
+      },
+      "block_order": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ],
+      "settings": {
+        "title": "Shop by room"
+      }
+    },
+    "star": {
+      "type": "star",
+      "settings": {
+        "product": "bolster-chair",
+        "title": "Five cushions, one curve"
+      }
+    },
+    "said": {
+      "type": "said",
+      "settings": {
+        "title": "From people who own one",
+        "count": 3,
+        "least": 18
+      }
+    },
+    "journal": {
+      "type": "journal",
+      "settings": {
+        "title": "From the journal",
+        "blog": "journal"
+      }
+    }
+  },
+  "order": [
+    "room",
+    "hue",
+    "shelves",
+    "star",
+    "said",
+    "journal"
+  ]
+}

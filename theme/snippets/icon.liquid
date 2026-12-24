@@ -1,0 +1,17 @@
+{%- doc -%}
+  @param {string} name - Which icon to draw
+{%- enddoc -%}
+<svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {%- case name -%}
+    {%- when 'search' -%}<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>
+    {%- when 'bag' -%}<path d="M4.5 8.5h15l-1 12h-13z"/><path d="M8.5 11V7a3.5 3.5 0 0 1 7 0v4"/>
+    {%- when 'menu' -%}<path d="M3 8h18M3 16h18"/>
+    {%- when 'close' -%}<path d="m5 5 14 14M19 5 5 19"/>
+    {%- when 'plus' -%}<path d="M12 5v14M5 12h14"/>
+    {%- when 'minus' -%}<path d="M5 12h14"/>
+    {%- when 'arrow' -%}<path d="M4 12h16m-6-6 6 6-6 6"/>
+    {%- when 'back' -%}<path d="M20 12H4m6-6-6 6 6 6"/>
+    {%- when 'turn' -%}<path d="M12 3 4 7.5v9L12 21l8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>
+    {%- when 'filter' -%}<path d="M3 7h10m6 0h2M3 17h2m6 0h10"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>
+  {%- endcase -%}
+</svg>

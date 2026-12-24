@@ -1,0 +1,11 @@
+<footer class="foot">
+  <div class="foot-top">
+    <div class="foot-visit"><h2>{{ section.settings.title }}</h2>{{ section.settings.address }}</div>
+    <nav aria-label="{{ section.settings.menu.title }}">{%- for link in section.settings.menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}</nav>
+    <p class="foot-ask"><a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a><br><a href="tel:{{ section.settings.phone | remove: ' ' }}">{{ section.settings.phone }}</a></p>
+  </div>
+  <p class="foot-mark" aria-hidden="true"><span>Mossop</span><b>&amp;</b><span>Vane</span></p>
+</footer>
+{% schema %}
+{ "name": "Footer", "settings": [ { "type": "text", "id": "title", "label": "Heading", "default": "Come and see it" }, { "type": "richtext", "id": "address", "label": "Address and hours" }, { "type": "text", "id": "email", "label": "Email" }, { "type": "text", "id": "phone", "label": "Phone" }, { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" } ], "enabled_on": { "groups": ["footer"] } }
+{% endschema %}

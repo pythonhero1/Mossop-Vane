@@ -1,0 +1,1 @@
+{ "type": "header", "name": "Header", "sections": { "note": { "type": "announcement", "settings": { "text": "Free UK delivery on orders of £75 or more", "link": "/pages/delivery" } }, "header": { "type": "header", "settings": { "menu": "shop" } } }, "order": ["note", "header"] }

@@ -1,0 +1,13 @@
+// Turns what landed in the stand-in into the shop the theme shows. Customers and orders stay behind: only sales counts are used.
+export function shopData(db, sizes) {
+  const num = id => +String(id).split('/').pop(), cents = v => v == null ? null : Math.round(+v * 100), file = u => u.split('/').pop().replace(/\.\w+$/, ''), sold = {}, pairs = {}, owner = {};
+  for (const p of db.products) for (const v of p.variantRows) owner[v.id] = p.handle;
+  for (const o of db.orders) { const hs = [...new Set(o.lines.map(l => owner[l.variantId]).filter(Boolean))]; for (const l of o.lines) if (owner[l.variantId]) sold[owner[l.variantId]] = (sold[owner[l.variantId]] || 0) + l.quantity; for (const a of hs) for (const b of hs) if (a !== b) (pairs[a] ||= {})[b] = (pairs[a][b] || 0) + 1; }
+  const col = Object.fromEntries(db.collections.map(c => [c.id, c.handle]));
+  return {
+    products: db.products.map(p => ({ id: num(p.id), handle: p.handle, title: p.title, html: p.descriptionHtml, type: p.productType, seo: p.seo, collections: p.collectionIds.map(c => col[c]), options: p.options.map(o => ({ name: o.name, values: o.values })), facts: JSON.parse(p.fields.find(f => f.key === 'facts')?.value || '[]'), sold: sold[p.handle] || 0, with: Object.entries(pairs[p.handle] || {}).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(x => x[0]).slice(0, 8),
+      images: p.files.filter(f => f.contentType === 'IMAGE').map(f => ({ name: file(f.originalSource), alt: f.alt })), model: p.files.some(f => f.contentType === 'MODEL_3D'), variants: p.variantRows.map(v => ({ id: num(v.id), sku: v.sku, options: v.selectedOptions.map(o => o.value), price: cents(v.price), was: cents(v.compareAtPrice), left: v.inventoryQuantity, back: v.inventoryPolicy === 'CONTINUE', image: v.file ? file(v.file) : null })) })),
+    collections: db.collections.map(c => ({ handle: c.handle, title: c.title })), pages: db.pages.map(p => ({ handle: p.handle, title: p.title, html: p.body, suffix: p.templateSuffix })), blog: { ...db.blogs[0], id: 1 }, articles: db.articles.map(a => ({ handle: a.handle, title: a.title, html: a.body, at: a.publishDate })).sort((a, b) => b.at.localeCompare(a.at)),
+    menus: db.menus.map(m => ({ handle: m.handle, title: m.title, items: m.items.map(i => ({ title: i.title, url: i.url || '/collections/' + col[i.resourceId] })) })), reviews: db.metaobjects.filter(m => m.type === 'review').map(m => { const f = Object.fromEntries(m.fields.map(x => [x.key, x.value])), p = db.products.find(p => p.id === f.product); return { product: p.handle, rating: +f.rating, name: f.name, body: f.body, date: f.date }; }).sort((a, b) => b.date.localeCompare(a.date)), sizes,
+  };
+}

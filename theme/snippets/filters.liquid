@@ -1,0 +1,34 @@
+{%- doc -%}
+  Filters and sorting for a collection or a search.
+  @param {object} results - A collection or the search
+  @param {string} [sort] - How it is sorted now
+  @param {string} default_sort - How it is sorted if nobody chooses
+  @param {object} options - Ways to sort
+{%- enddoc -%}
+{%- assign sort = sort | default: default_sort -%}
+<form class="filters" data-filters>
+  {%- if results.terms -%}<input type="hidden" name="q" value="{{ results.terms | escape }}"><input type="hidden" name="type" value="product">{%- endif -%}
+  <div class="filters-row">
+    {%- for filter in results.filters -%}
+      <details class="filter"><summary>{{ filter.label }}{%- if filter.active_values.size > 0 -%}<b>{{ filter.active_values.size }}</b>{%- endif -%}</summary>
+        <div class="filter-box">
+          {%- case filter.type -%}
+            {%- when 'price_range' -%}
+              <label>{{ 'collection.price_from' | t }}<input type="number" name="{{ filter.min_value.param_name }}" min="0" value="{% if filter.min_value.value %}{{ filter.min_value.value | divided_by: 100 }}{% endif %}" placeholder="0"></label><label>{{ 'collection.price_to' | t }}<input type="number" name="{{ filter.max_value.param_name }}" min="0" value="{% if filter.max_value.value %}{{ filter.max_value.value | divided_by: 100 }}{% endif %}" placeholder="{{ filter.range_max | divided_by: 100 }}"></label>
+            {%- else -%}
+              {%- for value in filter.values -%}<label class="tick{% if value.count == 0 and value.active == false %} off{% endif %}"><input type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>{%- if filter.label == 'Colour' -%}<i class="dot-{{ value.label | handleize }}"></i>{%- endif -%}<span>{{ value.label }}</span><small>{{ value.count }}</small></label>{%- endfor -%}
+          {%- endcase -%}
+        </div>
+      </details>
+    {%- endfor -%}
+    <label class="sort"><span>{{ 'collection.sort' | t }}</span><select name="sort_by">{%- for option in options -%}<option value="{{ option.value }}"{% if option.value == sort %} selected{% endif %}>{{ option.name }}</option>{%- endfor -%}</select></label>
+    <noscript><button class="btn" type="submit">{{ 'collection.apply' | t }}</button></noscript>
+  </div>
+  {%- capture chips -%}
+    {%- for filter in results.filters -%}
+      {%- if filter.type == 'price_range' -%}{%- if filter.min_value.value or filter.max_value.value -%}<a href="{{ filter.url_to_remove }}">£{{ filter.min_value.value | default: 0 | divided_by: 100 }} to £{{ filter.max_value.value | default: filter.range_max | divided_by: 100 }}{% render 'icon', name: 'close' %}</a>{%- endif -%}{%- endif -%}
+      {%- for value in filter.active_values -%}<a href="{{ value.url_to_remove }}" aria-label="{{ 'collection.remove_filter' | t: filter: value.label }}">{{ value.label }}{% render 'icon', name: 'close' %}</a>{%- endfor -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if chips != blank -%}<p class="chips">{{ chips }}</p>{%- endif -%}
+</form>

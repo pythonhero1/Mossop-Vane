@@ -1,0 +1,2 @@
+.demo-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; background: #fff; color: #151a3c; padding: 9px var(--pad, 24px); font-size: .9375rem; border-bottom: 1px solid #151a3c24; } .demo-bar a { font-weight: 700; margin-right: 18px; text-underline-offset: 3px; } .demo-bar a:last-child { margin-right: 0; }
+.demo-say { position: fixed; left: 50%; bottom: 24px; translate: -50% 0; z-index: 100; width: min(440px, calc(100vw - 32px)); background: #151a3c; color: #fff; padding: 16px 22px; font-weight: 600; box-shadow: 0 12px 40px #0006; }

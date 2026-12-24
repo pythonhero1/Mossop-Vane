@@ -1,0 +1,16 @@
+<article class="sheet{% if section.settings.wide %} wide{% endif %}" style="--bg: var(--{{ section.settings.colour }})" data-on="{{ section.settings.colour }}">
+  <header class="sheet-top"><h1>{{ page.title }}</h1>
+    {%- if section.settings.image -%}{%- if section.settings.wide -%}{{ section.settings.image | image_url: width: 2400 | image_tag: loading: 'eager', widths: '1000,1600,2400', sizes: '100vw', alt: section.settings.image.alt }}{%- else -%}{{ section.settings.image | image_url: width: 1000 | image_tag: loading: 'eager', widths: '480,640,1000', sizes: '(min-width: 800px) 45vw, 100vw', alt: '' }}{%- endif -%}{%- endif -%}
+  </header>
+  <div class="sheet-body"><div class="prose">{{ page.content }}</div>
+  {%- if section.settings.form -%}
+    {%- form 'contact', class: 'ask' -%}
+      {%- if form.posted_successfully? -%}<p class="sent" role="status">{{ 'contact.sent' | t }}</p>{%- endif -%}
+      <label>{{ 'contact.name' | t }}<input name="contact[name]" autocomplete="name" required></label><label>{{ 'contact.email' | t }}<input type="email" name="contact[email]" autocomplete="email" required></label><label class="all">{{ 'contact.message' | t }}<textarea name="contact[body]" rows="5" required></textarea></label><button class="btn" type="submit">{{ 'contact.send' | t }}</button>
+    {%- endform -%}
+  {%- endif -%}
+  </div>
+</article>
+{% schema %}
+{ "name": "Page", "settings": [ { "type": "checkbox", "id": "form", "label": "Show a contact form", "default": false }, { "type": "select", "id": "colour", "label": "Colour", "options": [ { "value": "cobalt", "label": "Cobalt" }, { "value": "tomato", "label": "Tomato" }, { "value": "butter", "label": "Butter" }, { "value": "pink", "label": "Pink" }, { "value": "sky", "label": "Sky" } ], "default": "sky" }, { "type": "image_picker", "id": "image", "label": "Picture" }, { "type": "checkbox", "id": "wide", "label": "Picture across the whole page", "default": false } ] }
+{% endschema %}

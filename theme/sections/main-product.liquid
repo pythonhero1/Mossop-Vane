@@ -1,0 +1,72 @@
+{%- liquid
+  assign now = product.selected_or_first_available_variant
+  assign look = product.options_by_name['Colour'] | default: product.options_by_name['Scent']
+-%}
+<section class="item" data-item data-stage data-url="{{ product.url }}">
+  <div class="item-pics" data-stage-pic>
+    {%- if look -%}
+      {%- for value in look.values -%}{%- assign image = value.variant.featured_image | default: product.featured_image -%}
+        <div class="item-pic" data-pic="{{ value.name | handleize }}"{% unless value.selected %} hidden{% endunless %}>
+          {%- if value.selected -%}{{ image | image_url: width: 1000 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '480,640,1000', sizes: '(min-width: 900px) 56vw, 100vw', alt: image.alt }}
+          {%- else -%}{{ image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '480,640,1000', sizes: '(min-width: 900px) 56vw, 100vw', alt: image.alt }}{%- endif -%}
+        </div>
+      {%- endfor -%}
+    {%- else -%}
+      <div class="item-pic">{{ product.featured_image | image_url: width: 1000 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '480,640,1000', sizes: '(min-width: 900px) 56vw, 100vw', alt: product.featured_image.alt }}</div>
+    {%- endif -%}
+    {% render 'turn', product: product %}
+  </div>
+  <div class="item-words">
+    <nav class="crumbs" aria-label="{{ 'general.home' | t }}">{%- assign shelf = collection | default: product.collections.first -%}{%- if shelf -%}<a href="{{ shelf.url }}">{{ shelf.title }}</a>{%- endif -%}{%- if product.type != blank and product.type != shelf.title -%}<a href="{{ shelf.url }}?filter.p.product_type={{ product.type | url_encode }}">{{ product.type }}</a>{%- endif -%}</nav>
+    <h1>{{ product.title }}</h1>
+    <div class="item-price" data-price>{% render 'price', item: now %}<small>{{ 'product.tax' | t }}</small></div>
+    {%- form 'product', product, class: 'buy', data-buy: '' -%}
+      {%- unless product.has_only_default_variant -%}
+        {%- for option in product.options_with_values -%}
+          <fieldset class="{% if option.name == look.name %}swatches{% else %}sizes{% endif %}" data-option="{{ option.position }}">
+            <legend>{{ option.name }}: <b data-picked>{{ option.selected_value }}</b></legend>
+            {%- for value in option.values -%}
+              <label{% unless value.available %} class="out"{% endunless %}><input type="radio" name="option{{ option.position }}" value="{{ value.name | escape }}" form="none"{% if value.selected %} checked{% endif %}>
+                {%- if option.name == look.name -%}<i class="dot-{{ value.name | handleize }}"></i><span>{{ value.name }}</span>{%- else -%}<span>{{ value.name }}</span>{%- endif -%}
+              </label>
+            {%- endfor -%}
+          </fieldset>
+        {%- endfor -%}
+      {%- endunless -%}
+      <input type="hidden" name="id" value="{{ now.id }}" data-id>
+      <div class="buy-row">
+        <label class="sr" for="qty">{{ 'cart.quantity' | t }}</label>
+        <div class="qty big"><button type="button" data-step="-1" tabindex="-1" aria-hidden="true">{% render 'icon', name: 'minus' %}</button><input id="qty" type="number" name="quantity" value="1" min="1" inputmode="numeric"><button type="button" data-step="1" tabindex="-1" aria-hidden="true">{% render 'icon', name: 'plus' %}</button></div>
+        <button class="btn wide" type="submit" data-add{% unless now.available %} disabled{% endunless %}>{% if now.available %}{{ 'product.add' | t }}{% else %}{{ 'product.sold_out' | t }}{% endif %}</button>
+      </div>
+      <p class="stock" data-stock role="status">{%- if now.available and now.inventory_quantity <= 0 -%}{{ 'product.backorder' | t }}{%- elsif now.available and now.inventory_quantity <= 5 -%}{{ 'product.low_stock' | t: count: now.inventory_quantity }}{%- elsif now.available -%}{{ 'product.in_stock' | t }}{%- endif -%}</p>
+    {%- endform -%}
+    <div class="item-text">{{ product.description }}</div>
+    {%- assign facts = product.metafields.custom.facts.value -%}
+    {%- if facts -%}<h2 class="item-h">{{ 'product.facts' | t }}</h2><dl class="facts">{%- for fact in facts -%}<div><dt>{{ fact[0] }}</dt><dd>{{ fact[1] }}</dd></div>{%- endfor -%}</dl>{%- endif -%}
+    <p class="item-more"><a href="/pages/delivery">{{ 'product.delivery' | t }}</a></p>
+  </div>
+  <script type="application/json" data-variants>[{%- for variant in product.variants -%}{ "id": {{ variant.id }}, "options": {{ variant.options | json }}, "available": {{ variant.available }}, "left": {{ variant.inventory_quantity | default: 0 }}, "price": {{ variant.price | money_without_trailing_zeros | json }}, "was": {% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money_without_trailing_zeros | json }}{% else %}null{% endif %} }{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]</script>
+  <script type="application/json" data-words>{ "add": {{ 'product.add' | t | json }}, "sold": {{ 'product.sold_out' | t | json }}, "back": {{ 'product.backorder' | t | json }}, "stock": {{ 'product.in_stock' | t | json }}, "one": {{ 'product.low_stock.one' | t | json }}, "few": {{ 'product.low_stock.other' | t: count: '#' | json }}, "none": {{ 'product.unavailable' | t | json }}, "tax": {{ 'product.tax' | t | json }}, "now": {{ 'product.now' | t | json }}, "was": {{ 'product.was' | t | json }} }</script>
+  <script type="application/ld+json">{{ product | structured_data }}</script>
+</section>
+{%- liquid
+  assign total = 0
+  assign sum = 0
+  for review in metaobjects.review.values
+    if review.product.value.id == product.id
+      assign total = total | plus: 1
+      assign sum = sum | plus: review.rating.value
+    endif
+  endfor
+-%}
+{%- if total > 0 -%}
+  {%- assign mean = sum | times: 1.0 | divided_by: total | round: 1 -%}
+  <section class="reviews" id="reviews" aria-labelledby="reviews-h">
+    <div><h2 id="reviews-h">{{ 'product.reviews' | t: count: total }}</h2><p class="mean"><b>{{ mean }}</b>{% render 'stars', rating: mean %}</p></div>
+    <ul>{%- assign shown = 0 -%}{%- for review in metaobjects.review.values -%}{%- if review.product.value.id == product.id and shown < 6 -%}{%- assign shown = shown | plus: 1 -%}<li>{% render 'stars', rating: review.rating.value %}<p>{{ review.body.value }}</p><small>{{ review.name.value }}, {{ review.date.value | date: '%B %Y' }}</small></li>{%- endif -%}{%- endfor -%}</ul>
+  </section>
+{%- endif -%}
+{% schema %}
+{ "name": "Product", "settings": [] }
+{% endschema %}

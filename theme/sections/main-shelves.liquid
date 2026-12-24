@@ -1,0 +1,4 @@
+<header class="band" style="--bg: var(--pink)"><h1>{{ section.settings.title }}</h1><nav aria-label="{{ section.settings.title | escape }}">{%- for collection in collections -%}<a href="{{ collection.url }}">{{ collection.title }} <small>{{ collection.all_products_count }}</small></a>{%- endfor -%}</nav></header>
+{% schema %}
+{ "name": "All collections", "settings": [ { "type": "text", "id": "title", "label": "Heading", "default": "Every shelf" } ] }
+{% endschema %}

@@ -1,0 +1,26 @@
+{
+  "name": "homeware-store",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "move": "node move/run.mjs",
+    "standin": "node move/standin.mjs",
+    "copy": "node copy/check.mjs",
+    "theme": "node test/theme.mjs",
+    "build": "node site/build.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "devDependencies": {
+    "@fontsource-variable/darker-grotesque": "^5.3.1",
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@google/model-viewer": "^4.4.0",
+    "@shopify/dev-mcp": "^1.19.8",
+    "@shopify/theme-check-node": "^4.2.0",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "graphql": "^17.1.0",
+    "liquidjs": "^10.31.1",
+    "sharp": "^0.35.6",
+    "three": "^0.188.0"
+  }
+}

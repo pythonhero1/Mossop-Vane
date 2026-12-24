@@ -1,0 +1,8 @@
+<section class="goes" data-goes="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit=4">
+  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+    <h2>{{ 'product.goes_with' | t }}</h2><div class="grid">{%- for product in recommendations.products -%}{% render 'card', product: product %}{%- endfor -%}</div>
+  {%- endif -%}
+</section>
+{% schema %}
+{ "name": "Goes well with", "settings": [] }
+{% endschema %}

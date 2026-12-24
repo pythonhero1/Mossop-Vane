@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {}
+    },
+    "goes": {
+      "type": "goes-with",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "goes"
+  ]
+}

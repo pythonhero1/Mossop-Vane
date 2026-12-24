@@ -1,0 +1,6 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ 'gift_card.title' | t }}</title>{{ 'theme.css' | asset_url | stylesheet_tag }}{{ content_for_header }}</head>
+  <body><main class="lost"><h1>{{ 'gift_card.title' | t }}</h1>{% assign amount = gift_card.balance | money %}<p>{{ 'gift_card.left' | t: amount: amount }}. {{ 'gift_card.use' | t }}:</p><p><b>{{ gift_card.code | format_code }}</b></p></main></body>
+</html>
