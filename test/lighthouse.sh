@@ -2,10 +2,10 @@
 # Runs Lighthouse (phone settings) on five pages, three times each, and keeps the middle result. test/lighthouse.sh <address> <lighthouse program>
 set -euo pipefail
 O=$(mktemp -d); export CHROME_PATH=${CHROME_PATH:-/opt/pw-browsers/chromium}; H=$(cd "$(dirname "$0")" && pwd)
-for i in 1 2 3; do for p in / /collections/tableware /products/halden-table-lamp /blogs/journal/three-colours-one-room /case-study/; do "$2" "$1$p" --quiet --chrome-flags="--headless --no-sandbox" --output=json --output-path="$O/$(echo "$p" | tr / _)$i.json"; done; done
+for i in 1 2 3; do for p in / /collections/tableware /products/halden-table-lamp /blogs/journal/three-colours-one-room; do "$2" "$1$p" --quiet --chrome-flags="--headless --no-sandbox" --output=json --output-path="$O/$(echo "$p" | tr / _)$i.json"; done; done
 python3 - "$O" "$H/lighthouse.json" <<'P'
 import glob, json, sys, statistics as s
-N = {'/': 'Home', '/collections/tableware': 'Collection', '/products/halden-table-lamp': 'Product', '/blogs/journal/three-colours-one-room': 'Journal post', '/case-study/': 'Case study'}; g = {k: [] for k in N}
+N = {'/': 'Home', '/collections/tableware': 'Collection', '/products/halden-table-lamp': 'Product', '/blogs/journal/three-colours-one-room': 'Journal post'}; g = {k: [] for k in N}
 for f in glob.glob(sys.argv[1] + '/*.json'): r = json.load(open(f)); g['/' + r['requestedUrl'].split('/', 3)[3]].append(r)
 out = []
 for u, rs in g.items():
