@@ -44,3 +44,7 @@ The tool only reads from the old store. It writes down each step, so a move that
 - Checkout, customer sign-in and payments belong to Shopify and aren't in the demo.
 - Passwords can't move between platforms.
 - 3D models exist for five products.
+
+## Hosting on Vercel
+
+Import the repository and deploy. `vercel.json` holds everything Vercel needs: nothing is installed or built, the `public` folder is served as it is, and page addresses, headers and redirects match the Cloudflare set-up.

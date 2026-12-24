@@ -1,0 +1,612 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    },
+    {
+      "source": "/theme/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/models/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/product/new-lamp-2021",
+      "destination": "/products/halden-table-lamp",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/new-lamp-2021/",
+      "destination": "/products/halden-table-lamp",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/pip-portable-lamp",
+      "destination": "/products/pip-portable-lamp",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/pip-portable-lamp/",
+      "destination": "/products/pip-portable-lamp",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/bellows-pendant",
+      "destination": "/products/bellows-pendant",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/bellows-pendant/",
+      "destination": "/products/bellows-pendant",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/beam-floor-lamp",
+      "destination": "/products/beam-floor-lamp",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/beam-floor-lamp/",
+      "destination": "/products/beam-floor-lamp",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ripple-vase",
+      "destination": "/products/ripple-vase",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ripple-vase/",
+      "destination": "/products/ripple-vase",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/bobble-candlesticks",
+      "destination": "/products/bobble-candlesticks",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/bobble-candlesticks/",
+      "destination": "/products/bobble-candlesticks",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/everyday-mug",
+      "destination": "/products/everyday-mugs",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/everyday-mug/",
+      "destination": "/products/everyday-mugs",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/rim-dinner-plates",
+      "destination": "/products/rim-dinner-plates",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/rim-dinner-plates/",
+      "destination": "/products/rim-dinner-plates",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/wide-fruit-bowl",
+      "destination": "/products/wide-fruit-bowl",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/wide-fruit-bowl/",
+      "destination": "/products/wide-fruit-bowl",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ribbed-carafe",
+      "destination": "/products/ribbed-carafe",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ribbed-carafe/",
+      "destination": "/products/ribbed-carafe",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/skittle-mills",
+      "destination": "/products/skittle-mills",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/skittle-mills/",
+      "destination": "/products/skittle-mills",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/whistle-kettle-1-8l",
+      "destination": "/products/whistle-kettle",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/whistle-kettle-1-8l/",
+      "destination": "/products/whistle-kettle",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/scallop-mirror",
+      "destination": "/products/scallop-mirror",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/scallop-mirror/",
+      "destination": "/products/scallop-mirror",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/stack-side-table-2",
+      "destination": "/products/stack-side-table",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/stack-side-table-2/",
+      "destination": "/products/stack-side-table",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/bolster-chair",
+      "destination": "/products/bolster-chair",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/bolster-chair/",
+      "destination": "/products/bolster-chair",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/piped-cushion",
+      "destination": "/products/piped-cushion",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/piped-cushion/",
+      "destination": "/products/piped-cushion",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/fringed-throw",
+      "destination": "/products/fringed-throw",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/fringed-throw/",
+      "destination": "/products/fringed-throw",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/target-rug-160",
+      "destination": "/products/target-rug",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/target-rug-160/",
+      "destination": "/products/target-rug",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/dot-wall-clock",
+      "destination": "/products/dot-wall-clock",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/dot-wall-clock/",
+      "destination": "/products/dot-wall-clock",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/loop-tray",
+      "destination": "/products/loop-tray",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/loop-tray/",
+      "destination": "/products/loop-tray",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/kitchen-canisters",
+      "destination": "/products/kitchen-canisters",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/kitchen-canisters/",
+      "destination": "/products/kitchen-canisters",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/footed-planter",
+      "destination": "/products/footed-planter",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/footed-planter/",
+      "destination": "/products/footed-planter",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/evening-candle",
+      "destination": "/products/evening-candle",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/evening-candle/",
+      "destination": "/products/evening-candle",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/test-product-do-not-buy",
+      "destination": "/collections/all",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/test-product-do-not-buy/",
+      "destination": "/collections/all",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ripple-vase-copy",
+      "destination": "/products/ripple-vase",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ripple-vase-copy/",
+      "destination": "/products/ripple-vase",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/jute-doormat",
+      "destination": "/collections/home-accessories",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/jute-doormat/",
+      "destination": "/collections/home-accessories",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/christmas-baubles-2023",
+      "destination": "/collections/home-accessories",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/christmas-baubles-2023/",
+      "destination": "/collections/home-accessories",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/gift-voucher-50",
+      "destination": "/collections/all",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/gift-voucher-50/",
+      "destination": "/collections/all",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/uncategorized",
+      "destination": "/collections/all",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/uncategorized/",
+      "destination": "/collections/all",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/lighting",
+      "destination": "/collections/lighting",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/lighting/",
+      "destination": "/collections/lighting",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/lighting/table-lamps",
+      "destination": "/collections/lighting?filter.p.product_type=Table+lamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/lighting/table-lamps/",
+      "destination": "/collections/lighting?filter.p.product_type=Table+lamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/lighting/ceiling-lights",
+      "destination": "/collections/lighting?filter.p.product_type=Ceiling+lights",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/lighting/ceiling-lights/",
+      "destination": "/collections/lighting?filter.p.product_type=Ceiling+lights",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/lighting/floor-lamps",
+      "destination": "/collections/lighting?filter.p.product_type=Floor+lamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/lighting/floor-lamps/",
+      "destination": "/collections/lighting?filter.p.product_type=Floor+lamps",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/tableware",
+      "destination": "/collections/tableware",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/tableware/",
+      "destination": "/collections/tableware",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/tableware/vases",
+      "destination": "/collections/tableware?filter.p.product_type=Vases",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/tableware/vases/",
+      "destination": "/collections/tableware?filter.p.product_type=Vases",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/home-accessories",
+      "destination": "/collections/home-accessories",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/home-accessories/",
+      "destination": "/collections/home-accessories",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/tableware/mugs",
+      "destination": "/collections/tableware?filter.p.product_type=Mugs",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/tableware/mugs/",
+      "destination": "/collections/tableware?filter.p.product_type=Mugs",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/tableware/plates-bowls",
+      "destination": "/collections/tableware?filter.p.product_type=Plates+%26+Bowls",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/tableware/plates-bowls/",
+      "destination": "/collections/tableware?filter.p.product_type=Plates+%26+Bowls",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/tableware/glassware",
+      "destination": "/collections/tableware?filter.p.product_type=Glassware",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/tableware/glassware/",
+      "destination": "/collections/tableware?filter.p.product_type=Glassware",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/kitchen",
+      "destination": "/collections/kitchen",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/kitchen/",
+      "destination": "/collections/kitchen",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/home-accessories/mirrors",
+      "destination": "/collections/home-accessories?filter.p.product_type=Mirrors",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/home-accessories/mirrors/",
+      "destination": "/collections/home-accessories?filter.p.product_type=Mirrors",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/furniture",
+      "destination": "/collections/furniture",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/furniture/",
+      "destination": "/collections/furniture",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/soft-furnishings",
+      "destination": "/collections/soft-furnishings",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/soft-furnishings/",
+      "destination": "/collections/soft-furnishings",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/soft-furnishings/rugs",
+      "destination": "/collections/soft-furnishings?filter.p.product_type=Rugs",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/soft-furnishings/rugs/",
+      "destination": "/collections/soft-furnishings?filter.p.product_type=Rugs",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/home-accessories/clocks",
+      "destination": "/collections/home-accessories?filter.p.product_type=Clocks",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/home-accessories/clocks/",
+      "destination": "/collections/home-accessories?filter.p.product_type=Clocks",
+      "statusCode": 301
+    },
+    {
+      "source": "/shop",
+      "destination": "/collections/all",
+      "statusCode": 301
+    },
+    {
+      "source": "/shop/",
+      "destination": "/collections/all",
+      "statusCode": 301
+    },
+    {
+      "source": "/checkout",
+      "destination": "/cart",
+      "statusCode": 301
+    },
+    {
+      "source": "/checkout/",
+      "destination": "/cart",
+      "statusCode": 301
+    },
+    {
+      "source": "/my-account",
+      "destination": "/account",
+      "statusCode": 301
+    },
+    {
+      "source": "/my-account/",
+      "destination": "/account",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us-2",
+      "destination": "/pages/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us-2/",
+      "destination": "/pages/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/delivery-information",
+      "destination": "/pages/delivery",
+      "statusCode": 301
+    },
+    {
+      "source": "/delivery-information/",
+      "destination": "/pages/delivery",
+      "statusCode": 301
+    },
+    {
+      "source": "/returns-policy",
+      "destination": "/pages/returns",
+      "statusCode": 301
+    },
+    {
+      "source": "/returns-policy/",
+      "destination": "/pages/returns",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact",
+      "destination": "/pages/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact/",
+      "destination": "/pages/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/three-colours-one-room",
+      "destination": "/blogs/journal/three-colours-one-room",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/three-colours-one-room/",
+      "destination": "/blogs/journal/three-colours-one-room",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-high-to-hang-a-pendant",
+      "destination": "/blogs/journal/how-high-to-hang-a-pendant",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-high-to-hang-a-pendant/",
+      "destination": "/blogs/journal/how-high-to-hang-a-pendant",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/looking-after-stoneware",
+      "destination": "/blogs/journal/looking-after-stoneware",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/looking-after-stoneware/",
+      "destination": "/blogs/journal/looking-after-stoneware",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/uncategorized",
+      "destination": "/blogs/journal",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/category/uncategorized/",
+      "destination": "/blogs/journal",
+      "statusCode": 301
+    }
+  ]
+}
