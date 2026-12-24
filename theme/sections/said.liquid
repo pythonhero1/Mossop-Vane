@@ -5,7 +5,7 @@
     {%- for review in metaobjects.review.values -%}
       {%- if review.rating.value == 5 and review.body.value.size > section.settings.least and shown < section.settings.count -%}{%- unless seen contains review.body.value -%}{%- assign seen = seen | append: review.body.value -%}
         {%- assign shown = shown | plus: 1 -%}{%- assign product = review.product.value -%}
-        <li><blockquote>{{ review.body.value }}</blockquote><p>{{ review.name.value }}, <a href="{{ product.url }}">{{ product.title }}</a></p></li>{%- endunless -%}
+        <li><div class="door" data-door="{{ shown }}">{{ product.featured_image | image_url: width: 640 | image_tag: loading: 'lazy', widths: '480,640', sizes: '(min-width: 1080px) 28vw, 80vw', alt: '' }}</div><blockquote>{{ review.body.value }}</blockquote><p>{{ review.name.value }}, <a href="{{ product.url }}">{{ product.title }}</a></p></li>{%- endunless -%}
       {%- endif -%}
     {%- endfor -%}
   </ul>

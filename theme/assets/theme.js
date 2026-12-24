@@ -12,6 +12,7 @@ function tint(to, save) {
     for (const i of pics) i.style.display = i === pick ? 'block' : 'none';
     const a = $('a', card), url = new URL(a.href); pick === pics[0] ? url.searchParams.delete('variant') : pick.dataset.variant && url.searchParams.set('variant', pick.dataset.variant); a.href = url;
   }
+  document.dispatchEvent(new CustomEvent('tint', { detail: to }));
   const rail = $('.rail'); if (rail && save) rail.scrollTo({ left: 0, behavior: 'smooth' });
 }
 
@@ -35,6 +36,8 @@ async function drawBag(sections, count) {
 const bagSection = () => $('#bag').dataset.section;
 const send = async (path, body) => { const r = await fetch(base + path, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ ...body, sections: bagSection(), sections_url: location.pathname }) }), j = await r.json(); if (!r.ok) throw new Error(j.description || j.message); return j; };
 const oops = m => { for (const p of $$('[data-bag-error]')) p.textContent = m; };
+async function addToBag(id, quantity) { const j = await send('cart/add.js', { id, quantity }), c = await (await fetch(base + 'cart.js')).json(); await drawBag(j.sections, c.item_count); oops(''); const d = $('#bag'); if (!d.open) d.showModal(); }
+document.addEventListener('bag:add', e => { e.detail.done = addToBag(e.detail.id, 1); }); // the flat on the home page uses this
 async function change(line, quantity) { line.classList.add('busy'); try { const j = await send('cart/change.js', { id: line.dataset.line, quantity }); await drawBag(j.sections, j.item_count); } catch (e) { line.classList.remove('busy'); oops(e.message); } }
 document.addEventListener('click', e => { const b = e.target.closest('[data-qty]'); if (b) { e.preventDefault(); change(b.closest('[data-line]'), +b.dataset.qty); } });
 document.addEventListener('change', e => { if (e.target.name === 'updates[]') change(e.target.closest('[data-line]'), Math.max(0, +e.target.value || 0)); });
@@ -58,7 +61,7 @@ if (item) {
   const asked = new URLSearchParams(location.search).get('variant'), v = variants.find(x => String(x.id) === asked); if (v) { $$('[data-option]', item).forEach((f, i) => { const r = $$('input', f).find(r => r.value === v.options[i]); if (r) r.checked = true; }); show(true); }
   item.addEventListener('change', e => { if (e.target.closest('[data-option]')) show(); });
   item.addEventListener('click', e => { const s = e.target.closest('[data-step]'); if (s) { const q = $('#qty'); q.value = Math.max(1, +q.value + +s.dataset.step); } });
-  form.addEventListener('submit', async e => { e.preventDefault(); add.setAttribute('aria-busy', 'true'); try { const j = await send('cart/add.js', { id: +$('[data-id]', item).value, quantity: +$('#qty').value || 1 }), c = await (await fetch(base + 'cart.js')).json(); await drawBag(j.sections, c.item_count); oops(''); const d = $('#bag'); if (!d.open) d.showModal(); } catch (err) { stock.textContent = err.message; } add.removeAttribute('aria-busy'); });
+  form.addEventListener('submit', async e => { e.preventDefault(); add.setAttribute('aria-busy', 'true'); try { await addToBag(+$('[data-id]', item).value, +$('#qty').value || 1); } catch (err) { stock.textContent = err.message; } add.removeAttribute('aria-busy'); });
 }
 const goes = $('[data-goes]'); if (goes) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); fetch(goes.dataset.goes).then(r => r.text()).then(part).then(d => { const n = $('[data-goes]', d); if (n?.children.length) { goes.replaceChildren(...n.childNodes); tint(root.dataset.tint); } }).catch(() => {}); } }, { rootMargin: '500px' }).observe(goes);
 
@@ -78,12 +81,4 @@ document.addEventListener('click', e => { const a = e.target.closest('.chips a, 
 // ---- search as you type
 const box = $('[data-suggest]'); if (box) { const out = $('[data-suggest-out]'), start = out.innerHTML; let timer, last = 0; box.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(async () => { const q = box.value.trim(), n = ++last; if (q.length < 2) return out.innerHTML = start; const d = await part(await (await fetch(`${box.dataset.suggest}?q=${encodeURIComponent(q)}&resources[type]=product&resources[limit]=6&section_id=predictive-search`)).text()); if (n === last) { out.replaceChildren(...($('.shopify-section', d) || d.body).childNodes); tint(root.dataset.tint); } }, 160); }); }
 
-// ---- the room
-const room = $('[data-room]');
-if (room) {
-  const view = $('[data-room-view]', room), night = $('.night', room), get = () => { if (night.dataset.src) { night.srcset = night.dataset.srcset; night.src = night.dataset.src; delete night.dataset.src; } }; view.scrollLeft = (view.scrollWidth - view.clientWidth) * .52;
-  const sw = $('[data-lamps]', room); for (const ev of ['pointerenter', 'focus', 'touchstart']) sw.addEventListener(ev, get, { passive: true }); sw.addEventListener('click', async () => { const on = sw.getAttribute('aria-checked') !== 'true'; get(); sw.setAttribute('aria-checked', on); await night.decode().catch(() => {}); on ? root.dataset.lamps = 'on' : delete root.dataset.lamps; });
-  room.addEventListener('click', e => { const b = e.target.closest('.spot button'); for (const x of $$('.spot button', room)) x.setAttribute('aria-expanded', x === b && x.getAttribute('aria-expanded') !== 'true'); }); room.addEventListener('keydown', e => { if (e.key === 'Escape') for (const x of $$('.spot button', room)) x.setAttribute('aria-expanded', 'false'); });
-  const head = $('[data-head]'); new IntersectionObserver(([x]) => head.classList.toggle('stuck', !x.isIntersecting)).observe($('.room-words', room));
-}
 tint(root.dataset.tint);

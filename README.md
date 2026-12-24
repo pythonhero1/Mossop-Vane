@@ -36,6 +36,7 @@ The tool only reads from the old store. It writes down each step, so a move that
 - `move/config.json` what goes where, what is left behind, and why
 - `move/map.mjs` the plan and every decision it makes; `move/compare.mjs` the checks afterwards
 - `theme/` the Shopify theme; `site/` shows it without Shopify
+- `flat/` the walk-through flat on the home page: `goods.js` holds every product as a 3D model, `flat.src.js` the rooms. After a change run `node flat/build.mjs`, then `npm run build`, then `node flat/pictures.cjs <address>` for the still pictures shown without 3D, and `npm run build` once more
 - `copy/` product descriptions: first drafts, approved versions and the reason for each change
 - `pictures-3d/` makes every picture and 3D model (Blender's Python package)
 

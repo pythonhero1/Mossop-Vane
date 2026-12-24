@@ -1,107 +1,208 @@
 {
   "sections": {
     "room": {
-      "type": "room",
+      "type": "flat",
       "blocks": {
-        "chair": {
-          "type": "spot",
+        "living": {
+          "type": "room",
           "settings": {
-            "product": "bolster-chair",
-            "x": 38,
-            "y": 73
+            "name": "Living room"
           }
         },
-        "lamp": {
-          "type": "spot",
+        "bolster-chair": {
+          "type": "thing",
           "settings": {
-            "product": "halden-table-lamp",
-            "x": 61,
-            "y": 69
+            "product": "bolster-chair"
           }
         },
-        "beam": {
-          "type": "spot",
+        "piped-cushion": {
+          "type": "thing",
           "settings": {
-            "product": "beam-floor-lamp",
-            "x": 26,
-            "y": 36
+            "product": "piped-cushion"
           }
         },
-        "pendant": {
-          "type": "spot",
+        "target-rug": {
+          "type": "thing",
           "settings": {
-            "product": "bellows-pendant",
-            "x": 61,
-            "y": 39
+            "product": "target-rug"
           }
         },
-        "clock": {
-          "type": "spot",
+        "halden-table-lamp": {
+          "type": "thing",
           "settings": {
-            "product": "dot-wall-clock",
-            "x": 46,
-            "y": 40
+            "product": "halden-table-lamp"
           }
         },
-        "mirror": {
-          "type": "spot",
+        "stack-side-table": {
+          "type": "thing",
           "settings": {
-            "product": "scallop-mirror",
-            "x": 68,
-            "y": 55
+            "product": "stack-side-table"
           }
         },
-        "vase": {
-          "type": "spot",
+        "beam-floor-lamp": {
+          "type": "thing",
           "settings": {
-            "product": "ripple-vase",
-            "x": 81,
-            "y": 66
+            "product": "beam-floor-lamp"
           }
         },
-        "planter": {
-          "type": "spot",
+        "footed-planter": {
+          "type": "thing",
           "settings": {
-            "product": "footed-planter",
-            "x": 14,
-            "y": 83
+            "product": "footed-planter"
           }
         },
-        "rug": {
-          "type": "spot",
+        "dot-wall-clock": {
+          "type": "thing",
           "settings": {
-            "product": "target-rug",
-            "x": 47,
-            "y": 92
+            "product": "dot-wall-clock"
           }
         },
-        "table": {
-          "type": "spot",
+        "kitchen": {
+          "type": "room",
           "settings": {
-            "product": "stack-side-table",
-            "x": 60,
-            "y": 90
+            "name": "Kitchen"
+          }
+        },
+        "whistle-kettle": {
+          "type": "thing",
+          "settings": {
+            "product": "whistle-kettle"
+          }
+        },
+        "kitchen-canisters": {
+          "type": "thing",
+          "settings": {
+            "product": "kitchen-canisters"
+          }
+        },
+        "skittle-mills": {
+          "type": "thing",
+          "settings": {
+            "product": "skittle-mills"
+          }
+        },
+        "loop-tray": {
+          "type": "thing",
+          "settings": {
+            "product": "loop-tray"
+          }
+        },
+        "dining": {
+          "type": "room",
+          "settings": {
+            "name": "Dining room"
+          }
+        },
+        "wide-fruit-bowl": {
+          "type": "thing",
+          "settings": {
+            "product": "wide-fruit-bowl"
+          }
+        },
+        "ribbed-carafe": {
+          "type": "thing",
+          "settings": {
+            "product": "ribbed-carafe"
+          }
+        },
+        "rim-dinner-plates": {
+          "type": "thing",
+          "settings": {
+            "product": "rim-dinner-plates"
+          }
+        },
+        "everyday-mugs": {
+          "type": "thing",
+          "settings": {
+            "product": "everyday-mugs"
+          }
+        },
+        "bellows-pendant": {
+          "type": "thing",
+          "settings": {
+            "product": "bellows-pendant"
+          }
+        },
+        "ripple-vase": {
+          "type": "thing",
+          "settings": {
+            "product": "ripple-vase"
+          }
+        },
+        "bedroom": {
+          "type": "room",
+          "settings": {
+            "name": "Bedroom"
+          }
+        },
+        "scallop-mirror": {
+          "type": "thing",
+          "settings": {
+            "product": "scallop-mirror"
+          }
+        },
+        "pip-portable-lamp": {
+          "type": "thing",
+          "settings": {
+            "product": "pip-portable-lamp"
+          }
+        },
+        "bobble-candlesticks": {
+          "type": "thing",
+          "settings": {
+            "product": "bobble-candlesticks"
+          }
+        },
+        "evening-candle": {
+          "type": "thing",
+          "settings": {
+            "product": "evening-candle"
+          }
+        },
+        "fringed-throw": {
+          "type": "thing",
+          "settings": {
+            "product": "fringed-throw"
           }
         }
       },
       "block_order": [
-        "chair",
-        "lamp",
-        "beam",
-        "pendant",
-        "clock",
-        "mirror",
-        "vase",
-        "planter",
-        "rug",
-        "table"
+        "living",
+        "bolster-chair",
+        "piped-cushion",
+        "target-rug",
+        "halden-table-lamp",
+        "stack-side-table",
+        "beam-floor-lamp",
+        "footed-planter",
+        "dot-wall-clock",
+        "kitchen",
+        "whistle-kettle",
+        "kitchen-canisters",
+        "skittle-mills",
+        "loop-tray",
+        "dining",
+        "wide-fruit-bowl",
+        "ribbed-carafe",
+        "rim-dinner-plates",
+        "everyday-mugs",
+        "bellows-pendant",
+        "ripple-vase",
+        "bedroom",
+        "scallop-mirror",
+        "pip-portable-lamp",
+        "bobble-candlesticks",
+        "evening-candle",
+        "fringed-throw"
       ],
       "settings": {
         "title": "Four colours that get along",
         "text": "Lamps, pots and furniture that still go together when you buy them years apart.",
-        "day": "shopify://shop_images/room-day.jpg",
-        "night": "shopify://shop_images/room-night.jpg",
-        "switch": "Turn on the lamps"
+        "switch": "Turn on the lamps",
+        "end": "That’s the whole flat",
+        "end_text": "Everything you walked past is in the shop.",
+        "end_button": "Shop everything",
+        "end_link": "shopify://collections/all"
       }
     },
     "hue": {
